@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Train">
-<meta name="theme-color" content="#14171a"><link rel="manifest" href="manifest.webmanifest"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#14171a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preconnect" href="https://trainwithj-default-rtdb.asia-southeast1.firebasedatabase.app"><title>Train</title>
 <style>
 :root{--bg:#14171a;--sf:#1e2328;--ln:#2e353c;--tx:#f1ede4;--mu:#98a0a8;--am:#f2b13c;--bl:#7fb3ff;--tl:#3dd1a6;--rd:#ff6b5e;--gr:#22c55e;--or:#fb923c;--pu:#a855f7;color-scheme:dark}
@@ -37,7 +37,7 @@ input,select,textarea{font:inherit;background:var(--bg);color:var(--tx);border:1
 #ph{font-size:min(20vw,96px);font-weight:800;line-height:1;margin-top:3vh}#sc{font-size:min(30vw,140px);font-weight:800;line-height:1}
 #bar{width:100%;height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin:14px 0}#bar i{display:block;height:100%;width:0;background:var(--tx)}
 #tut{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}.big{width:100%;padding:22px;font-size:22px;margin-top:auto}
-#hb{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);transform:translateX(-50%);display:none;gap:16px;background:var(--tx);color:var(--bg);padding:9px 18px;border-radius:99px;z-index=8;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hb{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);transform:translateX(-50%);display:none;gap:16px;background:var(--tx);color:var(--bg);padding:9px 18px;border-radius:99px;z-index:8;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 body.hbo #app{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 90px)}
 #toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:20}
 summary{cursor:pointer;color:var(--bl)}
@@ -54,10 +54,10 @@ summary{cursor:pointer;color:var(--bl)}
 .pr-badge.t{color:var(--bl)}.pr-badge.r{color:var(--pu)}.pr-badge.w{color:var(--am)}
 .loading{opacity:.6;pointer-events:none}.spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--ln);border-top-color:var(--am);border-radius:50%;animation:spin .8s linear infinite;margin-right:6px;vertical-align:middle}
 @keyframes spin{to{transform:rotate(360deg)}}
-</style></head><body><div id=app></div><div id=hb><span>Session <b id=hs>0:00</b></span><span>Rest <b id=hr>-</b></span></div>
-<script defer src=fb/firebase-app-compat.js></script>
-<script defer src=fb/firebase-auth-compat.js></script>
-<script defer src=fb/firebase-database-compat.js></script>
+</style></head><body><div id="app"></div><div id="hb"><span>Session <b id="hs">0:00</b></span><span>Rest <b id="hr">-</b></span></div>
+<script defer src="fb/firebase-app-compat.js"></script>
+<script defer src="fb/firebase-auth-compat.js"></script>
+<script defer src="fb/firebase-database-compat.js"></script>
 <script>
 /* PASTE YOUR FIREBASE WEB APP CONFIG HERE (Project settings, Your apps, Web app) */
 const FB={apiKey:"AIzaSyBCszcWSxQp6MpqGraFpchV0hbNvSU_Ap4",authDomain:"trainwithj.firebaseapp.com",databaseURL:"https://trainwithj-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"trainwithj",storageBucket:"trainwithj.firebasestorage.app",messagingSenderId:"1033153544778",appId:"1:1033153544778:web:0d21c94c57159ba179dcb3"};
@@ -276,7 +276,7 @@ function aud(){if(CF.sws)silent(true);if(!AC||AC.state==='closed'||AC.state==='i
 let auWarm=false;const auKick=()=>{if(!auWarm){auWarm=true;aud()}else if(AC&&AC.state!=='running'){try{AC.resume()}catch(e){}}};
 ['touchend','touchstart','click'].forEach(ev=>document.addEventListener(ev,auKick,{passive:true,once:ev==='click'}));
 function beep(f,d,w,v,ty){if(!AC||CF.cue==='off')return;if(AC.state!=='running'){try{AC.resume()}catch(e){}}const t=AC.currentTime+(w||0),o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.value=v||.18;o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}
-function cue(w){if(CF.cue==='off')return;if(CF.cue==='beep'){beep([1000,700,400][w],.4,0,.25)}else{beep([880,660,440][w],.12);say(T.wd[w])}
+function cue(w){if(CF.cue==='off')return;if(CF.cue==='beep'){beep([1000,700,400][w],.4,0,.25)}else{beep([880,660,440][w],.12);say(T.wd[w])}}
 /* set timer */
 const words=id=>{const a=((ST.ex[id]||{}).cw||'').split(',').map(x=>x.trim()).filter(Boolean);return a.length===3?a:['Contract','Hold','Stretch']};
 function openT(i){ens();T={si:i,s:'lead',rg:(ST.ex[V.id]||{}).rg!==0,wd:words(V.id),ld:(ST.ex[V.id]||{}).ld||CF.lead};tmUI();startT()}
