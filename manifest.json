@@ -1,0 +1,23 @@
+{
+  "name": "Train - Jonathan's Training Plan",
+  "short_name": "Train",
+  "description": "Jonathan's Training Plan V2 (Sessions A/B/C) - workout logger with TUT timer, weight & sleep tracking",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#111827",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["health", "fitness", "sports"]
+}
