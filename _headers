@@ -1,0 +1,8 @@
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+
+/icon-180.png
+  Content-Type: image/png
+
+/icon-512.png
+  Content-Type: image/png
