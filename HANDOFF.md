@@ -62,7 +62,7 @@ Line 51 of index.html has the `FB` config object — replace `apiKey`/`messaging
 ## Data Model (RTDB)
 
 /users/{uid}/
-├── ex/{exId}/          # Exercise library (name, ty, note, cw, rg, ld, etc.)
+├── ex/{exId}/          # Exercise library (name, ty, note, eq, muscle, rep targets, cw, rg, ld, etc.)
 ├── rt/{sessionId}/     # Session routines (name, dw, ids[])
 ├── logs/{date_sessionId}/  # Daily session logs (sets, start/end times)
 └── daily/{date}/       # Weight (w), sleep (sp), quality (sq), drinks (liq[]: label, ml, at)
@@ -70,6 +70,8 @@ Line 51 of index.html has the `FB` config object — replace `apiKey`/`messaging
 Exercise type codes:
 - `w` = warm-up + 2 sets
 - `s` = 2 working sets
+- `s3` = 3 working sets
+- `s4` = 4 working sets
 - `l` = left side first (one side at a time)
 - `r` = right side first
 - `la` = alternate, left first
@@ -91,6 +93,9 @@ Exercise type codes:
 | Weight + daily % change | ✅ | vs previous logged weight |
 | Sleep tracking (hrs + quality enum) | ✅ | Low/Below avg/Avg/Above avg/High |
 | Liquid intake presets + custom ml logging | ✅ | Coffee 250 ml, soda 330 ml, bottle 500 ml, editable large bottle (default 1500 ml); daily totals and removable entries |
+| Multi-select exercise library | ✅ | Search; equipment and muscle filters; bulk add; 2/3/4-set presets |
+| Rep cues | ✅ | Per-exercise no cue, rep target (5/8/12/15), or range (5–8/8–12/12–15) |
+| Dashboard widgets and rules | ✅ | Reorder/show/hide built-in widgets, create custom note widgets, edit workout rules |
 | Exercise history (newest first) | ✅ | By day or by exercise |
 | Copy log per day | ✅ | `copyLog()` → clipboard |
 | Import weights from previous day/session | ✅ | `impK()`/`impS()` — skips done sets |
