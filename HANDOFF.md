@@ -27,6 +27,16 @@ train-app/
 ### 1. Project: `trainwithj`
 - Console: https://console.firebase.google.com/project/trainwithj
 - Enable Authentication → Email/Password
+
+### Optional social sign-in providers
+The app supports Google, Apple, and Microsoft sign-in using mobile-friendly redirect flows. Enable each provider you want to offer in Firebase Authentication → Sign-in method.
+
+- Google: choose a support email in the Firebase provider settings.
+- Apple: configure the Apple Service ID, Team ID, Key ID, and private key in Firebase and register Firebase's displayed return URL with Apple.
+- Microsoft: configure the Azure application client ID and secret in Firebase, and select the tenant behavior you want.
+- Add the app's hosting domain under Firebase Authentication → Settings → Authorized domains. The sign-in redirect returns to this app domain.
+
+Email/password remains available. If a provider is not enabled or the hosting domain is not authorized, the login screen displays a setup error.
 - Create Realtime Database (asia-southeast1 region)
 
 ### 2. Database Rules (`database.rules.json`)
@@ -55,7 +65,7 @@ Line 51 of index.html has the `FB` config object — replace `apiKey`/`messaging
 ├── ex/{exId}/          # Exercise library (name, ty, note, cw, rg, ld, etc.)
 ├── rt/{sessionId}/     # Session routines (name, dw, ids[])
 ├── logs/{date_sessionId}/  # Daily session logs (sets, start/end times)
-└── daily/{date}/       # Weight (w), sleep hours (sp), quality (sq)
+└── daily/{date}/       # Weight (w), sleep (sp), quality (sq), drinks (liq[]: label, ml, at)
 
 Exercise type codes:
 - `w` = warm-up + 2 sets
@@ -80,6 +90,7 @@ Exercise type codes:
 | Zone chime + over-range buzz | ✅ | Bright double chime at range, low sawtooth buzz over |
 | Weight + daily % change | ✅ | vs previous logged weight |
 | Sleep tracking (hrs + quality enum) | ✅ | Low/Below avg/Avg/Above avg/High |
+| Liquid intake presets + custom ml logging | ✅ | Coffee 250 ml, soda 330 ml, bottle 500 ml, editable large bottle (default 1500 ml); daily totals and removable entries |
 | Exercise history (newest first) | ✅ | By day or by exercise |
 | Copy log per day | ✅ | `copyLog()` → clipboard |
 | Import weights from previous day/session | ✅ | `impK()`/`impS()` — skips done sets |
