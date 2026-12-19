@@ -27,6 +27,16 @@ train-app/
 ### 1. Project: `trainwithj`
 - Console: https://console.firebase.google.com/project/trainwithj
 - Enable Authentication → Email/Password
+
+### Optional social sign-in providers
+The app supports Google, Apple, and Microsoft sign-in using mobile-friendly redirect flows. Enable each provider you want to offer in Firebase Authentication → Sign-in method.
+
+- Google: choose a support email in the Firebase provider settings.
+- Apple: configure the Apple Service ID, Team ID, Key ID, and private key in Firebase and register Firebase's displayed return URL with Apple.
+- Microsoft: configure the Azure application client ID and secret in Firebase, and select the tenant behavior you want.
+- Add the app's hosting domain under Firebase Authentication → Settings → Authorized domains. The sign-in redirect returns to this app domain.
+
+Email/password remains available. If a provider is not enabled or the hosting domain is not authorized, the login screen displays a setup error.
 - Create Realtime Database (asia-southeast1 region)
 
 ### 2. Database Rules (`database.rules.json`)
