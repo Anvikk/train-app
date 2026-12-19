@@ -65,7 +65,7 @@ Line 51 of index.html has the `FB` config object — replace `apiKey`/`messaging
 ├── ex/{exId}/          # Exercise library (name, ty, note, cw, rg, ld, etc.)
 ├── rt/{sessionId}/     # Session routines (name, dw, ids[])
 ├── logs/{date_sessionId}/  # Daily session logs (sets, start/end times)
-└── daily/{date}/       # Weight (w), sleep hours (sp), quality (sq)
+└── daily/{date}/       # Weight (w), sleep (sp), quality (sq), drinks (liq[]: label, ml, at)
 
 Exercise type codes:
 - `w` = warm-up + 2 sets
@@ -90,6 +90,7 @@ Exercise type codes:
 | Zone chime + over-range buzz | ✅ | Bright double chime at range, low sawtooth buzz over |
 | Weight + daily % change | ✅ | vs previous logged weight |
 | Sleep tracking (hrs + quality enum) | ✅ | Low/Below avg/Avg/Above avg/High |
+| Liquid intake presets + custom ml logging | ✅ | Coffee 250 ml, soda 330 ml, bottle 500 ml, editable large bottle (default 1500 ml); daily totals and removable entries |
 | Exercise history (newest first) | ✅ | By day or by exercise |
 | Copy log per day | ✅ | `copyLog()` → clipboard |
 | Import weights from previous day/session | ✅ | `impK()`/`impS()` — skips done sets |
