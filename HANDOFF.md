@@ -93,10 +93,10 @@ Exercise type codes:
 | Weight + daily % change | ✅ | vs previous logged weight |
 | Sleep tracking (hrs + quality enum) | ✅ | Low/Below avg/Avg/Above avg/High |
 | Liquid intake presets + custom ml logging | ✅ | Coffee 250 ml, soda 330 ml, bottle 500 ml, editable large bottle (default 1500 ml); daily totals and removable entries |
-| Multi-select exercise library | ✅ | Search; equipment and muscle filters; bulk add; selectable 2/3/4-set presets per exercise |
-| Rep cues | ✅ | Per-exercise no cue, rep target (5/8/12/15), or range (5–8/8–12/12–15) |
-| Dashboard widgets and rules | ✅ | Reorder/show/hide built-in widgets, add/edit custom note widgets, edit workout rules |
-| Exercise history (newest first) | ✅ | By day or by exercise |
+| Multi-select exercise library | ✅ | Search; equipment and body-part filters; bulk add; 1–4 or custom set counts; warm-up, side order, and drop-set options |
+| Rep cues | ✅ | Per-exercise or batch no cue, rep target presets/custom reps, or preset/custom ranges |
+| Dashboard widgets and rules | ✅ | Compact plan cards and check-in; home weight/sleep/water charts; editable widgets and workout rules |
+| Exercise and body history (newest first) | ✅ | Workouts, exercise logs, weight, sleep, sleep quality, and water intake |
 | Copy log per day | ✅ | `copyLog()` → clipboard |
 | Import weights from previous day/session | ✅ | `impK()`/`impS()` — skips done sets |
 | Prefilled weights from last session | ✅ | `pfill()` on exercise entry |
