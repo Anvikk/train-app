@@ -95,8 +95,8 @@ Exercise type codes:
 | Liquid intake presets + custom ml logging | ✅ | Coffee 250 ml, soda 330 ml, bottle 500 ml, editable large bottle (default 1500 ml); daily totals and removable entries |
 | Multi-select exercise library | ✅ | Search; equipment and body-part filters; bulk add; 1–4 or custom set counts; warm-up, side order, and drop-set options |
 | Rep cues | ✅ | Per-exercise or batch no cue, rep target presets/custom reps, or preset/custom ranges |
-| Dashboard widgets and rules | ✅ | Compact plan cards and check-in; home weight/sleep/water charts; editable widgets and workout rules |
-| Exercise and body history (newest first) | ✅ | Workouts, exercise logs, weight, sleep, sleep quality, and water intake |
+| Dashboard widgets and rules | ✅ | Main-plan control row; one-row Session A/B/C choices; one-save weight/sleep/quality check-in; square metric charts; editable widgets and rules |
+| Exercise and body history (newest first) | ✅ | Workouts, exercise logs, weight, sleep, ratings, and water intake; metric charts appear first in History |
 | Copy log per day | ✅ | `copyLog()` → clipboard |
 | Import weights from previous day/session | ✅ | `impK()`/`impS()` — skips done sets |
 | Prefilled weights from last session | ✅ | `pfill()` on exercise entry |
