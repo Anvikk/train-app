@@ -724,16 +724,16 @@ if(V.gx&&!t.closest('.ex-controls,.ex-controls + .card')){V.gx='';document.query
 if(V.edx&&!t.closest('details')){V.edx='';document.querySelectorAll('details[open]').forEach(d=>d.open=false)}
 if(V.metricLimitEdit&&!t.closest('.metric-limit-panel,[aria-label="Set daily metric limits"]')){V.metricLimitEdit=false;document.querySelector('.metric-limit-panel')?.remove()}
 if(V.trendPicker&&!t.closest('.trend-picker,.trend-actions,.chart-grip,.metric-chart')){V.trendPicker=false;document.querySelector('.trend-picker')?.remove();document.querySelectorAll('.chart-grip').forEach(x=>x.remove());document.querySelectorAll('.chart-float').forEach(x=>x.classList.remove('chart-float'))}},true);
-const THEMES={lime:['Lime',193,243,107],sky:['Blue',124,200,255],orange:['Orange',255,179,92],pink:['Pink',255,148,194],violet:['Violet',189,162,255]};
-const curTheme=()=>THEMES[CF.theme]?CF.theme:'lime',CSS0=[...document.querySelectorAll('style')].map(el=>[el,el.textContent]),ACC=/(#|%23)(c1f36b|c5f66a|d9ff84)/gi;
-const hexOf=t=>THEMES[t].slice(1).map(n=>n.toString(16).padStart(2,'0')).join('');
+var THEMES={lime:['Lime',193,243,107],sky:['Blue',124,200,255],orange:['Orange',255,179,92],pink:['Pink',255,148,194],violet:['Violet',189,162,255]};
+var curTheme=()=>THEMES[CF.theme]?CF.theme:'lime',CSS0=[...document.querySelectorAll('style')].map(el=>[el,el.textContent]),ACC=/(#|%23)(c1f36b|c5f66a|d9ff84)/gi;
+var hexOf=t=>THEMES[t].slice(1).map(n=>n.toString(16).padStart(2,'0')).join('');
 let painted='c1f36b';
 function paint(el){if(!el.getAttribute)return;[el,...el.querySelectorAll('[stroke],[fill],[stop-color],[style]')].forEach(x=>['stroke','fill','stop-color','style'].forEach(a=>{const v=x.getAttribute(a);if(!v)return;const n=v.replace(new RegExp('#(c1f36b|'+painted+')','gi'),'#'+hexOf(curTheme()));if(n!==v)x.setAttribute(a,n)}))}
 function applyTheme(){const t=curTheme(),h=hexOf(t),rgb=THEMES[t].slice(1).join(',');CSS0.forEach(([el,css])=>{el.textContent=t==='lime'?css:css.replace(ACC,'$1'+h).replace(/rgba\(193,\s*243,\s*107/g,'rgba('+rgb)});paint(document.body);painted=h}
 function setTheme(t){CF.theme=t;sv();applyTheme();R()}
-const themeRow=()=>'<div class=theme-row role=group aria-label="Colour theme">'+Object.entries(THEMES).map(([k,v])=>'<button type=button aria-label="'+v[0]+' theme" aria-pressed='+(k===curTheme())+' style="background:rgb('+v.slice(1).join(',')+')!important" onclick="setTheme(\''+k+'\')"></button>').join('')+'</div>';
+function themeRow(){if(typeof THEMES==='undefined'||!THEMES)return'';return '<div class=theme-row role=group aria-label="Colour theme">'+Object.entries(THEMES).map(([k,v])=>'<button type=button aria-label="'+v[0]+' theme" aria-pressed='+(k===curTheme())+' style="background:rgb('+v.slice(1).join(',')+')!important" onclick="setTheme(\''+k+'\')"></button>').join('')+'</div>'}
 let themed='lime';new MutationObserver(m=>{if(themed!==curTheme()){themed=curTheme();applyTheme()}if(themed!=='lime')m.forEach(r=>r.addedNodes.forEach(paint))}).observe(document.body,{childList:true,subtree:true});
-if(curTheme()!=='lime'){themed=curTheme();applyTheme();R&&U&&R()}
+if(curTheme()!=='lime'){themed=curTheme();applyTheme();R&&U&&R()}else if(typeof U!=='undefined'&&U&&V.v==='h')R();
 const TUT=[
 ['Welcome to Train','Log every set with its time under tension, see your best and last numbers while you train, and track recovery on the same screen. This takes one minute.',{sc:'h'}],
 ['Edit the home screen','Tap the gear at the top to edit the home screen. Manage plans appears on top. Tick it to keep it there after you press Done.',{sc:'he',q:['.home-top .icon-action','.plan-chips']}],
