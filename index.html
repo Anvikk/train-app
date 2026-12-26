@@ -572,9 +572,100 @@ Keep logging — the streak builds itself.|坚持记录，连续天数自然增�
 Last 30 days compared to the 30 days before that.|最近30天与之前30天对比。|Последние 30 дней против предыдущих 30.
 Top weight per session|每次训练最大重量|Макс. вес за тренировку
 Top weight against your best before this month.|本月前最佳与当前最大重量对比。|Макс. вес против лучшего до этого месяца.`.split('\n').forEach(r=>{const [e,z,u]=r.split('|');I18N[e]={zh:z,ru:u}});
-const NUMT=[[/^Resume(?: · (\d+) sets?)? →$/,'继续 · $1 组 →','Продолжить · $1 подх. →'],[/^Y: (.+) · X: date, last 30 days$/,'纵轴：$1 · 横轴：日期（30天）','Y: $1 · X: дата, 30 дней'],[/^(\d+) sets?$/,'$1 组','Подходы: $1'],[/^(\d+) min$/,'$1 分钟','$1 мин'],[/^(\d+) sessions?$/,'$1 个课次','Занятий: $1'],[/^(\d+) wk ago$/,'$1 周前','$1 нед. назад'],[/^(\d+) ex$/,'$1 个动作','$1 упр.'],[/^Rest (.+ (?:min|s))$/,'休息 $1','Отдых $1'],[/^([\d–-]+) reps$/,'$1 次','$1 повт.'],[/^(.+) · (\d+) exercises?$/,'$1 · $2 个动作','$1 · упр.: $2'],[/^Month report — (.+)$/,'月度报告 — $1','Отчёт за месяц — $1'],[/^Weight ([\d.]+ (?:kg|lb))$/,'体重 $1','Вес $1'],[/^Sleep ([\d.]+ h)$/,'睡眠 $1','Сон $1']];
-const trNum=(k,l)=>{for(const [r,z,u] of NUMT)if(r.test(k))return k.replace(r,l==='zh'?z:u);return''};
-function trNode(n){const l=CF.lang;if(!l||l==='en'||!n)return;const one=t=>{const p=t.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;const k=t.nodeValue.trim(),v=(I18N[k]&&I18N[k][l])||trNum(k,l);if(v&&v!==k)t.nodeValue=t.nodeValue.replace(k,v)};if(n.nodeType===3)return one(n);if(n.nodeType!==1)return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())one(t)}
+const TZ=[["欢迎使用 Train", "记录每组及张力时间，训练时查看最佳和上次成绩，恢复情况也在同一页。只需一分钟。"], ["编辑主页", "点顶部齿轮编辑主页。计划管理显示在最上方，勾选后点完成仍会保留。"], ["移动和隐藏组件", "按住绿色按钮拖动组件排序，或点 X 隐藏。"], ["开始训练", "“下一个”显示该练的课次。右侧名称可切换课次。点开始，或进入课次后点动作。"], ["计时设置", "倒计时是开始一组前的准备时间。张力时间起止是目标范围。三个停止数字会从时间中扣除相应秒数。"], ["最佳、上次与目标", "每组上方显示最佳、上次和目标。点开始启动计时，提示音按张力时间范围响起。"], ["动作设置", "点动作页的齿轮打开设置。"], ["次数、单位与目标", "在这里设置目标次数或范围、切换公斤和磅、为每组设目标。切换单位时会询问换算还是保留数字。"], ["打卡与限值", "每日打卡记录体重、睡眠、步数、血糖、体脂和咖啡因。旁边齿轮设置最小和最大值。达到最小值有提示音，超过最大值会警告。"], ["锁屏后的声音", "如果锁屏后没有声音，点一次“测试声音”。它是齿轮旁的橙色按钮，设置里也有。"], ["标签栏与返回", "历史、进度、身体和设置在底部栏。返回会回到上一级。"]],TR=[["Добро пожаловать в Train", "Записывайте каждый подход и время под нагрузкой, видьте лучший и прошлый результат и следите за восстановлением на одном экране. Это займёт минуту."], ["Настройка главной", "Нажмите шестерёнку сверху. Управление планами появится вверху. Отметьте его, чтобы оставить после «Готово»."], ["Перемещение виджетов", "Тяните виджет за зелёную кнопку или нажмите X, чтобы скрыть."], ["Начать занятие", "«Далее» показывает очередное занятие. Названия справа переключают занятия. Нажмите «Начать» или откройте упражнение."], ["Настройки таймера", "«Старт через» — отсчёт перед подходом. TUT от и до — целевое время под нагрузкой. Три числа «Стоп» вычитают секунды из времени."], ["Лучший, прошлый и цель", "Они показаны над каждым подходом. Нажмите «Старт», чтобы запустить таймер. Сигналы следуют диапазону TUT."], ["Настройки упражнения", "Нажмите шестерёнку в упражнении, чтобы открыть настройки."], ["Повторы, единицы и цели", "Задайте цель по повторам, переключите кг и фунты, цель на каждый подход. При смене единиц можно пересчитать или оставить числа."], ["Отметка и лимиты", "Здесь вес, сон, шаги, глюкоза, жир и кофеин. Шестерёнка задаёт минимумы и максимумы: минимум — сигнал, превышение максимума — предупреждение."], ["Звук после блокировки", "Если звук пропал после блокировки, нажмите «Проверить звук» — оранжевая кнопка у шестерёнки и в настройках."], ["Вкладки и «Назад»", "История, прогресс, тело и настройки — на нижней панели. «Назад» поднимает на уровень выше."]];
+`A minimum cannot exceed its maximum|最小值不能大于最大值|Минимум не может быть больше максимума
+A plan with that name exists|已有同名计划|План с таким названием уже есть
+Add a first line with name and date, like Session A 2026-12-20|请先写名称和日期，如 Session A 2026-12-20|Сначала название и дата, например Session A 2026-12-20
+Cannot load Firebase, retrying|无法连接 Firebase，正在重试|Нет связи с Firebase, повтор
+Check the numbers|请检查数字|Проверьте числа
+Check-in saved|打卡已保存|Отметка сохранена
+Choose 1–30 sets|请选择 1–30 组|Выберите 1–30 подходов
+Choose a training day|请选择训练日|Выберите день тренировки
+Choose at least one training day|至少选择一个训练日|Выберите хотя бы один день
+Copy failed|复制失败|Не удалось скопировать
+Could not read the screenshots|无法识别截图|Не удалось прочитать скриншоты
+Drink removed|已删除饮品|Напиток удалён
+Enter a plan name|请输入计划名称|Введите название плана
+Enter a preset from 100 to 5000 ml|请输入 100–5000 ml|Введите от 100 до 5000 мл
+Enter a session name|请输入课次名称|Введите название занятия
+Enter an amount from 50 to 5000 ml|请输入 50–5000 ml|Введите от 50 до 5000 мл
+Enter sleep hours, for example 7.5|请输入睡眠小时，如 7.5|Введите часы сна, например 7.5
+Type sleep hours, for example 7.5|请输入睡眠小时，如 7.5|Введите часы сна, например 7.5
+Enter your weight in kg|请输入体重|Введите вес
+Type your weight in kg|请输入体重|Введите вес
+Home layout reset|主页布局已重置|Расположение сброшено
+Keep at least one plan|至少保留一个计划|Оставьте хотя бы один план
+Keep at least one session|至少保留一个课次|Оставьте хотя бы одно занятие
+Limits must be non-negative numbers|限值不能为负数|Лимиты не могут быть отрицательными
+Log copied|记录已复制|Скопировано
+Log imported|记录已导入|Запись импортирована
+No sets found. Use the Copy log format|未找到组记录，请用复制记录的格式|Подходы не найдены, используйте формат копии
+Nothing to import|没有可导入的内容|Нечего импортировать
+Rest is over|休息结束|Отдых окончен
+Saved|已保存|Сохранено
+Select at least one exercise|请至少选择一个动作|Выберите хотя бы одно упражнение
+Sound ready: start, hold, end, in range, over range|声音已就绪|Звук готов
+This plan has only one session|本计划只有一个课次|В плане только одно занятие
+Those exercises are already in this session|这些动作已在本课次中|Эти упражнения уже в занятии
+Times saved|时间已保存|Время сохранено
+Type a name|请输入名称|Введите название
+Type a range like 8-12|请输入范围，如 8-12|Введите диапазон, например 8-12
+Delete this archived copy? This cannot be undone.|删除此归档副本？无法撤销。|Удалить копию из архива? Это нельзя отменить.
+Delete this day from your history?|从历史中删除这一天？|Удалить этот день из истории?
+Remove from this session? It stays in your library with its history.|从本课次移除？动作及历史仍保留在库中。|Убрать из занятия? Упражнение и история останутся.
+Remove this custom widget?|删除此自定义组件？|Удалить виджет?
+Some of these exercises are already logged on that day. Replace them?|部分动作当天已有记录，是否替换？|Часть упражнений уже записана. Заменить?
+Next|下一步|Далее
+Skip|跳过|Пропустить
+Close|关闭|Закрыть
+Got it|知道了|Понятно
+Resume|继续|Продолжить
+Add|添加|Добавить
+Rename|重命名|Переименовать
+Remove|移除|Убрать
+Search|搜索|Поиск
+Muscle|肌群|Мышца
+Equipment|器械|Оборудование
+More|更多|Ещё
+Clear|清除|Очистить
+New exercise|新动作|Новое упражнение
+Exercise name|动作名称|Название упражнения
+Name|名称|Название
+Contract,Hold,Stretch|收缩,停顿,拉伸|Сжатие,Пауза,Растяжка
+Push|推|Жим
+Pull|拉|Тяга
+Back ↑|返回|Назад
+Get ready|准备|Приготовься
+In the zone|目标区间内|В диапазоне
+Add session to plan|添加课次到计划|Добавить занятие в план
+Add after-workout task|添加训练后项目|Добавить задание после
+Change compared with the week before|与前一周相比|Изменение к прошлой неделе
+Daily avg · 14d|日均 · 14天|Среднее за день · 14 дн.
+Daily avg · 7d|日均 · 7天|Среднее за день · 7 дн.
+Fills the weights of every exercise in this session from the day you pick. Sets you already did are not touched.|按所选日期填入本课次所有动作的重量，已完成的组不变。|Подставит веса из выбранного дня. Выполненные подходы не изменятся.
+Sets you already did are not touched.|已完成的组不变。|Выполненные подходы не изменятся.
+The cycle repeats on a loop. Example: train Mon to Thu and rest on Fri is a 5-day cycle that rests after every 4 training days.|周期循环进行。例如周一至周四训练、周五休息，即5天周期。|Цикл повторяется. Например, 4 дня тренировок и 1 отдыха — цикл 5 дней.
+Volume is weight x reps of working sets (warm-ups excluded). A PR is a heavier weight, or more TUT or reps at the same or a heavier weight, on the same side.|训练量＝正式组重量×次数（不含热身）。纪录指更重，或同等及更重下张力时间或次数更多。|Объём — вес × повторы рабочих подходов. Рекорд — больший вес или больше TUT/повторов при том же весе.`.split('\n').forEach(r=>{const [e,z,u]=r.split('|');I18N[e]={zh:z,ru:u}});
+`Rest|休息|Отдых
+Up,Hold,Down|上,停,下|Вверх,Пауза,Вниз
+Down,Hold,Up|下,停,上|Вниз,Пауза,Вверх
+Push,Hold,Back|推,停,回|Жим,Пауза,Назад
+Pull,Hold,Back|拉,停,回|Тяга,Пауза,Назад
+Stretch,Hold,Contract|拉伸,停,收缩|Растяжка,Пауза,Сжатие
+Body fat (%)|体脂 (%)|Жир (%)
+Caffeine (mg)|咖啡因 (mg)|Кофеин (мг)
+Fasting glucose (mmol/L)|空腹血糖 (mmol/L)|Глюкоза (ммоль/л)
+Liquid (ml)|饮水 (ml)|Жидкость (мл)
+Quality (1 to 5)|质量 (1–5)|Качество (1–5)
+Sleep (hours)|睡眠（小时）|Сон (часы)
+Steps (steps)|步数|Шаги
+Weight (kg)|体重 (kg)|Вес (кг)
+Weight (lb)|体重 (lb)|Вес (фунты)`.split('\n').forEach(r=>{const [e,z,u]=r.split('|');I18N[e]={zh:z,ru:u}});
+const I18L={};Object.keys(I18N).forEach(k=>I18L[k.toLowerCase()]=I18N[k]);
+const askC=window.confirm.bind(window);window.confirm=m=>askC((I18N[m]&&I18N[m][CF.lang])||m);
+const NUMT=[[/^Copied to (\d+) sessions?$/,'已复制到 $1 个课次','Скопировано в занятия: $1'],[/^Rules saved for (.+)$/,'已保存 $1 的规则','Правила сохранены: $1'],[/^Rep (\d+)$/,'第 $1 次','Повтор $1'],[/^Keep going to (\d+) s$/,'坚持到 $1 秒','Держите до $1 с'],[/^Past (\d+) s$/,'超过 $1 秒','Больше $1 с'],[/^(.+), set (.+)$/,'$1，第 $2 组','$1, подход $2'],[/^(\d+) plans? · (\d+) sessions?$/,'$1 个计划 · $2 个课次','Планов: $1 · занятий: $2'],[/^(\d+) sessions?, newest first$/,'$1 次训练，最新优先','Тренировок: $1, сначала новые'],[/^Last logged: (.+)$/,'最近记录：$1','Последняя запись: $1'],[/^PR sets: (.+) vs (.+)$/,'纪录组：$1 对 $2','Рекордные подходы: $1 против $2'],[/^last 30d (.+)$/,'近30天 $1','за 30 дней $1'],[/^vs (.+) last 30d$/,'对比前30天 $1','против $1 за прошлые 30 дней'],[/^prev (.+)$/,'之前 $1','ранее $1'],[/^First (.+), latest (.+)$/,'首次 $1，最近 $2','Первый $1, последний $2'],[/^(\d+) s to next set$/,'$1 秒后下一组','$1 с до подхода'],[/^(\d+) sets done$/,'已完成 $1 组','Выполнено подходов: $1'],[/^Resume(?: · (\d+) sets?)? →$/,'继续 · $1 组 →','Продолжить · $1 подх. →'],[/^Y: (.+) · X: date, last 30 days$/,'纵轴：$1 · 横轴：日期（30天）','Y: $1 · X: дата, 30 дней'],[/^(\d+) sets?$/,'$1 组','Подходы: $1'],[/^(\d+) min$/,'$1 分钟','$1 мин'],[/^(\d+) sessions?$/,'$1 个课次','Занятий: $1'],[/^(\d+) wk ago$/,'$1 周前','$1 нед. назад'],[/^(\d+) ex$/,'$1 个动作','$1 упр.'],[/^Rest (.+ (?:min|s))$/,'休息 $1','Отдых $1'],[/^([\d–-]+) reps$/,'$1 次','$1 повт.'],[/^(.+) · (\d+) exercises?$/,'$1 · $2 个动作','$1 · упр.: $2'],[/^Month report — (.+)$/,'月度报告 — $1','Отчёт за месяц — $1'],[/^Weight ([\d.]+ (?:kg|lb))$/,'体重 $1','Вес $1'],[/^Sleep ([\d.]+ h)$/,'睡眠 $1','Сон $1']];
+const trNum=(k,l)=>{for(const [r,z,u] of NUMT)if(r.test(k)){const out=k.replace(r,l==='zh'?z:u),m=k.match(/^Y: (.+) · X:/);return m&&I18N[m[1]]?out.replace(m[1],I18N[m[1]][l]):out}return''};
+function trNode(n){const l=CF.lang;if(!l||l==='en'||!n)return;const one=t=>{const p=t.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;const k=t.nodeValue.trim(),v=(I18N[k]&&I18N[k][l])||trNum(k,l)||(k===k.toUpperCase()&&I18L[k.toLowerCase()]&&I18L[k.toLowerCase()][l].toUpperCase());if(v&&v!==k)t.nodeValue=t.nodeValue.replace(k,v)};if(n.nodeType===3)return one(n);if(n.nodeType!==1)return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())one(t)}
 new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(trNode))).observe(document.body,{childList:true,subtree:true});
 function setLang(l){CF.lang=l;sv();document.documentElement.lang=l==='zh'?'zh-CN':l;R()}
 const langCard=()=>'<div class=card><b>Language</b><div class=chips>'+[['en','English'],['zh','中文'],['ru','Русский']].map(([k,n])=>'<button class="'+((CF.lang||'en')===k?'on':'')+'" onclick="setLang(\''+k+'\')">'+n+'</button>').join('')+'</div></div>';
@@ -1065,6 +1156,7 @@ const TUT=[
 ['Sound after locking','If sound stops after locking the phone, tap Test sound once. It is the orange button next to the gear, and Settings has the same Test sound button.',{sc:'x',q:['.stop-row .warn']}],
 ['Tabs and Back','History, Progress, Body and the gear for Settings are in the bottom bar and always open at the top. Back returns you to the same spot you left.',{sc:'h',q:['.tabbar']}]
 ];
+TUT.forEach((t,i)=>{I18N[t[0]]={zh:TZ[i][0],ru:TR[i][0]};I18N[t[1]]={zh:TZ[i][1],ru:TR[i][1]}});
 let TUTI=0;
 function tutOpen(i){TUTI=Math.max(0,Math.min(TUT.length-1,i||0));let o=document.getElementById('tutOv');if(!o){o=document.createElement('div');o.id='tutOv';document.body.appendChild(o)}const t=TUT[TUTI];o.innerHTML='<div class=tut-card role=dialog aria-modal=true aria-label="Tutorial"><div class=tut-step>'+(TUTI+1)+' / '+TUT.length+'</div><h2>'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p><div class=tut-dots>'+TUT.map((x,j)=>'<i class="'+(j===TUTI?'on':'')+'"></i>').join('')+'</div><div class=tut-btns><button type=button class=tut-skip onclick="tutClose()">'+(TUTI===TUT.length-1?'Close':'Skip')+'</button>'+(TUTI>0?'<button type=button onclick="tutOpen('+(TUTI-1)+')">Back</button>':'')+(TUTI<TUT.length-1?'<button type=button class=tut-next onclick="tutOpen('+(TUTI+1)+')">Next</button>':'<button type=button class=tut-next onclick="tutClose()">Got it</button>')+'</div></div>'}
 let TUTKEEP=null;
