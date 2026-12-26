@@ -184,6 +184,8 @@ body:has(.loading-screen){overflow:hidden}
 body{touch-action:pan-x pan-y;overscroll-behavior-x:none;position:relative}
 button,summary,a,label,.chips button{touch-action:manipulation}
 .theme-pick{margin:-10px 0 8px;text-align:right}.theme-pick summary{display:inline-block;list-style:none;font-size:11px;color:var(--mu);border:1px solid rgba(177,205,189,.2);border-radius:999px;padding:4px 10px;cursor:pointer}.theme-pick .theme-row{margin:8px 0 0}button.user-chip{min-height:0;text-align:left;font-weight:500}.ex-prog{flex-basis:100%;width:100%;height:5px;border-radius:9px;background:rgba(177,205,189,.18);overflow:hidden;margin:4px 0}.ex-prog i{display:block;height:100%;background:#c1f36b}
+.theme-pick summary{color:#c1f36b!important;border-color:#c1f36b!important;font-weight:700}.lang-pick{text-align:right;margin:0 0 8px}.lang-pick select{width:auto;margin:0;padding:4px 8px;font-size:11px}
+.hero-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:8px;min-width:0;grid-column:2;grid-row:1/span 3}.hero-right .main-plan-select{width:auto;max-width:150px;margin:0;font-size:11px;padding:6px 8px}.hero-right .hero-side{grid-column:auto!important;grid-row:auto!important;margin:0}
 </style></head><body><div id="app"><p style="padding:40px 20px;text-align:center;opacity:.7">Loading… If this stays, check your connection and turn off content blockers for this site.</p></div><template id=ldt><main class=loading-screen><div class=loading-brand><span class=logo role=img aria-label=Train></span></div><svg class=lift viewBox="140 70 380 280" role=img aria-label="Lifter bench pressing"><ellipse cx="330" cy="334" rx="190" ry="9" fill="#050807"/><path d="M180 331h300" stroke="#1d2923" stroke-width="1.5"/><path d="M252 280v50M352 280v50M236 330h32M336 330h32" stroke="#66786f" stroke-width="7" stroke-linecap="round"/><rect x="196" y="262" width="190" height="18" rx="8" fill="#2a3a33" stroke="#3d4f46" stroke-width="1.5"/><g data-k="far"><circle data-k="fp" r="30" fill="#141c18" stroke="#4d5e56" stroke-width="2" cx="232" cy="109"/><circle data-k="fp2" r="19" fill="none" stroke="#33423b" stroke-width="1.5" cx="232" cy="109"/><circle data-k="fp3" r="5" fill="#7d8e86" cx="232" cy="109"/></g><g transform="translate(-9 -3.5)"><line data-k="fu" stroke="#5f8a24" stroke-width="16" stroke-linecap="round" x1="262" y1="238" x2="281.4203732829321" y2="181.22985730552037"/><line data-k="ff" stroke="#5f8a24" stroke-width="13" stroke-linecap="round" x1="281.4203732829321" y1="181.22985730552037" x2="272" y2="124"/></g><path d="M360 247L418 230" stroke="#86b838" stroke-width="24" stroke-linecap="round"/><path d="M418 230L436 316" stroke="#86b838" stroke-width="18" stroke-linecap="round"/><path d="M438 321L462 323" stroke="#86b838" stroke-width="12" stroke-linecap="round"/><path d="M246 243L362 248" stroke="#a9de4b" stroke-width="36" stroke-linecap="round"/><circle cx="222" cy="244" r="16" fill="#d8f78a"/><line data-k="bar" stroke="#cfd9d3" stroke-width="5" stroke-linecap="round" x1="220" y1="104.5" x2="324" y2="143.5"/><g transform="translate(9 3.5)"><line data-k="nu" stroke="#c1f36b" stroke-width="17" stroke-linecap="round" x1="262" y1="238" x2="281.4203732829321" y2="181.22985730552037"/><line data-k="nf" stroke="#c1f36b" stroke-width="14" stroke-linecap="round" x1="281.4203732829321" y1="181.22985730552037" x2="272" y2="124"/><circle data-k="nh" r="8" fill="#e4ff9a" cx="272" cy="124"/></g><g data-k="near"><circle data-k="np" r="30" fill="#1b2621" fill-opacity=".55" stroke="#aebdb5" stroke-width="2.5" cx="312" cy="139"/><circle data-k="np2" r="19" fill="none" stroke="#6b7d74" stroke-width="1.5" cx="312" cy="139"/><circle data-k="np3" r="5" fill="#cfdcd5" cx="312" cy="139"/></g></svg><div class=mu>LOADING YOUR TRAINING</div><div class=loading-track><span></span></div></main></template><div id=splash></div><script>(()=>{const t=document.getElementById('ldt'),sp=document.getElementById('splash');sp.appendChild(t.content.cloneNode(true));
 const set=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
 function f(now){document.querySelectorAll('svg.lift').forEach(s=>{const q=k=>s.querySelector('[data-k='+k+']'),y=124+72*(1-Math.cos(now/1800*2*Math.PI))/2,dx=10,dy=y-238,d=Math.hypot(dx,dy),a=(3600-3364+d*d)/(2*d),h=Math.sqrt(3600-a*a),ux=dx/d,uy=dy/d,ex=262+a*ux-h*uy,ey=238+a*uy+h*ux;
@@ -368,8 +370,205 @@ Soda can|汽水罐|Банка газировки
 Bottle|瓶装|Бутылка
 Big bottle|大瓶|Большая бутылка
 + Custom amount|+ 自定义量|+ Свой объём
-Edit big bottle|编辑大瓶|Изменить большую бутылку`.split('\n').forEach(r=>{const [e,z,u]=r.split('|');I18N[e]={zh:z,ru:u}});
-function trNode(n){const l=CF.lang;if(!l||l==='en'||!n)return;const one=t=>{const p=t.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;const k=t.nodeValue.trim(),v=I18N[k]&&I18N[k][l];if(v)t.nodeValue=t.nodeValue.replace(k,v)};if(n.nodeType===3)return one(n);if(n.nodeType!==1)return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())one(t)}
+Edit big bottle|编辑大瓶|Изменить большую бутылку
+Color theme|主题颜色|Цветовая тема
+Main plan|主计划|Основной план
+Session|课次|Занятие
+Sessions|课次|Занятия
+Exercise type|动作类型|Тип упражнения
+None|无|Нет
+Alternate left|左右交替（先左）|Чередовать с левой
+Alternate right|左右交替（先右）|Чередовать с правой
+Alternate, left first|左右交替（先左）|Чередовать с левой
+Alternate, right first|左右交替（先右）|Чередовать с правой
+Alt. L first|交替·先左|Черед. с левой
+Alt. R first|交替·先右|Черед. с правой
+No preset|无预设|Без пресета
+Show reps|显示次数|Показать повторы
+Rep ranges|次数范围|Диапазоны повторов
+Rep range|次数范围|Диапазон повторов
+Rep target|目标次数|Цель по повторам
+Rep cues|次数提示|Подсказки повторов
+Custom|自定义|Свой
+Custom range|自定义范围|Свой диапазон
+Warm-up|热身|Разминка
++ Warm-up|+ 热身|+ Разминка
++ After workout|+ 训练后|+ После тренировки
+Copy to all|复制到全部|Копировать во все
+Swap|替换|Заменить
+Add session|添加课次|Добавить занятие
+Add plan|添加计划|Добавить план
+New session|新课次|Новое занятие
+New training plan|新训练计划|Новый план тренировок
+Plan name|计划名称|Название плана
+First session name|首个课次名称|Название первого занятия
+Session name|课次名称|Название занятия
+Plan rules|计划规则|Правила плана
+Default sets per exercise|每个动作默认组数|Подходов по умолчанию
+Training days|训练日|Дни тренировок
+Weekdays|按星期|Дни недели
+Monday|星期一|Понедельник
+Tuesday|星期二|Вторник
+Wednesday|星期三|Среда
+Thursday|星期四|Четверг
+Friday|星期五|Пятница
+Saturday|星期六|Суббота
+Sunday|星期日|Воскресенье
+Import from screenshot|从截图导入|Импорт из скриншота
+Choose screenshots|选择截图|Выбрать скриншоты
+Import archived plan|导入归档计划|Импорт из архива
+Rest between sets|组间休息|Отдых между подходами
+Rest Off|不休息|Без отдыха
+Rest sounds (30, 10, 5 s, double beep at end)|休息提示音（30、10、5秒，结束双响）|Сигналы отдыха (30, 10, 5 с, двойной в конце)
+Rest sounds (30, 10, 5 s, end)|休息提示音|Сигналы отдыха
+Goal and rest per set|每组目标与休息|Цель и отдых по подходам
+Tempo (seconds)|节奏（秒）|Темп (секунды)
+Tempo start|起始阶段|Начало темпа
+Hold|停顿|Удержание
+End|结束阶段|Конец
+Cues|提示方式|Подсказки
+Beeps only|仅提示音|Только сигналы
+Voice|语音|Голос
+Voice + counting|语音+计数|Голос + счёт
+Silent|静音|Без звука
+Sound on silent|静音时出声|Звук в беззвучном
+Force sound on silent|静音时强制出声|Звук даже в беззвучном
+Music|音乐|Музыка
+Keep playing|继续播放|Не останавливать
+Pause for timer|计时时暂停|Пауза на таймер
+On|开|Вкл
+Off|关|Выкл
+Range sounds: On|范围提示音：开|Сигналы диапазона: вкл
+Order: Contract / Hold / Stretch ⇅|顺序：收缩 / 停顿 / 拉伸 ⇅|Порядок: сжатие / пауза / растяжка ⇅
+Stop −|停止 −|Стоп −
+tap to start|点击开始|нажмите для старта
+Aim for 70 to 90 s|目标 70–90 秒|Цель 70–90 с
+Down|下放|Вниз
+Up|上举|Вверх
+Sets|组数|Подходы
+kg|公斤|кг
+TUT s|张力时间 秒|TUT, с
+Save notes|保存备注|Сохранить заметку
+Save times|保存时间|Сохранить время
+Session time|训练时间|Время тренировки
+Delete this day|删除当天记录|Удалить этот день
+Forgot to finish? Set the end time and save.|忘记结束？设置结束时间并保存。|Забыли завершить? Укажите время и сохраните.
+Copy log|复制记录|Копировать
+Back to history|返回历史|Назад к истории
+View all →|查看全部 →|Все →
+All →|全部 →|Все →
+All|全部|Все
+All attributes|全部指标|Все показатели
+All time|全部时间|За всё время
+Newest first|最新优先|Сначала новые
+No entries yet|暂无记录|Пока нет записей
+Last time|上次|В прошлый раз
+Body & water|身体与饮水|Тело и вода
+Weekly|每周|Неделя
+Monthly|每月|Месяц
+Yearly|每年|Год
+Volume|训练量|Объём
+Volume this month|本月训练量|Объём за месяц
+Workout days|训练天数|Дни тренировок
+Workout days this month|本月训练天数|Дней тренировок в месяце
+Working sets|正式组|Рабочие подходы
+PR sets|纪录组|Рекордные подходы
+PRs this month|本月纪录|Рекорды месяца
+Muscle balance|肌群平衡|Баланс мышц
+Balance map|平衡图|Карта баланса
+Six focus areas|六大部位|Шесть зон
+TRAINING PROFILE|训练概况|ПРОФИЛЬ ТРЕНИРОВОК
+BODY & RECOVERY|身体与恢复|ТЕЛО И ВОССТАНОВЛЕНИЕ
+FRONT|正面|СПЕРЕДИ
+BACK|背面|СЗАДИ
+Chest|胸|Грудь
+Shoulders|肩|Плечи
+Arms|手臂|Руки
+Core|核心|Кор
+Legs|腿|Ноги
+CHEST|胸|ГРУДЬ
+SHOULDERS|肩|ПЛЕЧИ
+ARMS|手臂|РУКИ
+CORE|核心|КОР
+LEGS|腿|НОГИ
+Training time|训练时长|Время тренировок
+training days in a row|连续训练天数|дней подряд
+Weekly averages|周平均|Средние по неделям
+Last 7 days|最近7天|Последние 7 дней
+Last 3 entries|最近3条|Последние 3 записи
+7-day avg|7天均值|Среднее за 7 дней
+14-day avg|14天均值|Среднее за 14 дней
+vs previous 14|较前14天|к пред. 14
+Sleep 7-day avg|7天平均睡眠|Сон за 7 дней
+Sleep 14-day avg|14天平均睡眠|Сон за 14 дней
+Quality 7-day avg|7天平均质量|Качество за 7 дней
+Avg body weight|平均体重|Средний вес
+Average|一般|Средне
+Body fat|体脂|Жир
+Fasting glucose|空腹血糖|Глюкоза натощак
+Steps|步数|Шаги
+Caffeine|咖啡因|Кофеин
+Weight history|体重历史|История веса
+Sleep history|睡眠历史|История сна
+Sleep quality history|睡眠质量历史|История качества сна
+Water history|饮水历史|История воды
+Body fat history|体脂历史|История жира
+Caffeine history|咖啡因历史|История кофеина
+Fasting glucose history|血糖历史|История глюкозы
+Steps history|步数历史|История шагов
+Tap a preset to log a drink. Entries are saved to this day.|点击预设记录饮品，保存到当天。|Нажмите на напиток, чтобы записать его за сегодня.
+PERSONALIZE YOUR SPACE|个性化设置|НАСТРОЙКИ ПОД СЕБЯ
+Make your training log work the way you do.|让训练日志按你的方式工作。|Настройте дневник под себя.
+Signed in as|当前账户|Вы вошли как
+Sign out|退出登录|Выйти
+Home widgets|主页组件|Виджеты
+Customize widgets|自定义组件|Настроить виджеты
+Reset layout|重置布局|Сбросить расположение
+Tick to keep visible. Hold the green handle on a widget to drag it.|勾选以显示。按住绿色按钮拖动组件。|Отметьте, что показывать. Тяните за зелёную кнопку.
+Manage plans (keep above the title)|计划管理（置顶）|Управление планами (сверху)
+Manage plans and sessions|管理计划和课次|Планы и занятия
+Manage training plans|管理训练计划|Управление планами
+Plans|计划|Планы
+Notes|备注|Заметки
+Timer & training|计时与训练|Таймер и тренировка
+Presets|预设|Пресеты
+Defaults|默认值|По умолчанию
+Default start-in|默认倒计时|Старт через (по умолч.)
+Default target TUT|默认张力时间|TUT по умолчанию
+Cycle days|循环天数|Дни цикла
+Cycle length|循环长度|Длина цикла
+Side order|左右顺序|Порядок сторон
+Tutorial|教程|Обучение
+Show tutorial|查看教程|Показать обучение
+You can convert saved weights or keep the same numbers.|可换算已保存重量，或保留数字。|Можно пересчитать вес или оставить числа.
+English|English|English
+Last weigh-ins, change vs previous entry|最近称重，与上次相比|Взвешивания и изменение
+Add warm-up task|添加热身项目|Добавить разминку
+Add after-workout task|添加训练后项目|Добавить задание после
+Copy to all sessions in this plan|复制到本计划所有课次|Копировать во все занятия плана
+Rest|休息|Отдых
+Rest after|组后休息|Отдых после
+From|来自|Из
+to|至|до
+Recognized text|识别文本|Распознанный текст
+· one exercise per line|· 每行一个动作|· по упражнению в строке
+· what was read from your screenshots|· 从截图读取的内容|· прочитано со скриншотов
+Stop buttons: seconds cut from TUT|停止按钮：从张力时间扣除的秒数|Кнопки стоп: секунды, вычитаемые из TUT
+Cue words: start, hold, end|提示词：开始、停顿、结束|Слова: старт, пауза, конец
+Day 1 is|第一天为|День 1
+the date your cycle began|循环开始日期|дата начала цикла
+days, rest included|天（含休息日）|дней, включая отдых
+Dashboard section|面板分区|Раздел панели
+exercise history ›|动作历史 ›|история упражнения ›
+Equivalent working sets · left/right = ½|等效正式组 · 左右单侧 = ½|Эквивалент рабочих подходов · левый/правый = ½
+Change compared with the week before|与前一周相比|Изменение к прошлой неделе
+Keep logging — the streak builds itself.|坚持记录，连续天数自然增加。|Записывайте, и серия будет расти.
+Last 30 days compared to the 30 days before that.|最近30天与之前30天对比。|Последние 30 дней против предыдущих 30.
+Top weight per session|每次训练最大重量|Макс. вес за тренировку
+Top weight against your best before this month.|本月前最佳与当前最大重量对比。|Макс. вес против лучшего до этого месяца.`.split('\n').forEach(r=>{const [e,z,u]=r.split('|');I18N[e]={zh:z,ru:u}});
+const NUMT=[[/^Resume(?: · (\d+) sets?)? →$/,'继续 · $1 组 →','Продолжить · $1 подх. →'],[/^Y: (.+) · X: date, last 30 days$/,'纵轴：$1 · 横轴：日期（30天）','Y: $1 · X: дата, 30 дней'],[/^(\d+) sets?$/,'$1 组','Подходы: $1'],[/^(\d+) min$/,'$1 分钟','$1 мин'],[/^(\d+) sessions?$/,'$1 个课次','Занятий: $1'],[/^(\d+) wk ago$/,'$1 周前','$1 нед. назад'],[/^(\d+) ex$/,'$1 个动作','$1 упр.'],[/^Rest (.+ (?:min|s))$/,'休息 $1','Отдых $1'],[/^([\d–-]+) reps$/,'$1 次','$1 повт.'],[/^(.+) · (\d+) exercises?$/,'$1 · $2 个动作','$1 · упр.: $2'],[/^Month report — (.+)$/,'月度报告 — $1','Отчёт за месяц — $1'],[/^Weight ([\d.]+ (?:kg|lb))$/,'体重 $1','Вес $1'],[/^Sleep ([\d.]+ h)$/,'睡眠 $1','Сон $1']];
+const trNum=(k,l)=>{for(const [r,z,u] of NUMT)if(r.test(k))return k.replace(r,l==='zh'?z:u);return''};
+function trNode(n){const l=CF.lang;if(!l||l==='en'||!n)return;const one=t=>{const p=t.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;const k=t.nodeValue.trim(),v=(I18N[k]&&I18N[k][l])||trNum(k,l);if(v&&v!==k)t.nodeValue=t.nodeValue.replace(k,v)};if(n.nodeType===3)return one(n);if(n.nodeType!==1)return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())one(t)}
 new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(trNode))).observe(document.body,{childList:true,subtree:true});
 function setLang(l){CF.lang=l;sv();document.documentElement.lang=l==='zh'?'zh-CN':l;R()}
 const langCard=()=>'<div class=card><b>Language</b><div class=chips>'+[['en','English'],['zh','中文'],['ru','Русский']].map(([k,n])=>'<button class="'+((CF.lang||'en')===k?'on':'')+'" onclick="setLang(\''+k+'\')">'+n+'</button>').join('')+'</div></div>';
@@ -499,7 +698,7 @@ recent:'<section><div class=section-head><h2>Recent workouts</h2><button class=p
 };
 const extra=[['notes','<section class=card><div class=section-head><h2>Notes</h2></div><textarea class=w rows=3 maxlength=1500 placeholder="Write anything you want to see on Home" onchange="CF.notes=this.value;sv()">'+esc(CF.notes||'')+'</textarea></section>']].concat((CF.customWidgets||[]).map(x=>[x.id,'<section class=card><div class=section-head><h2>'+esc(x.title)+'</h2><button onclick="widgetEdit(\''+x.id+'\')">Edit</button></div><div class=mu style="white-space:pre-wrap">'+esc(x.body)+'</div></section>']));
 const widgetList=widgetOrder(),pinnedPlans=(V.wedit||CF.plansKeep)?'<div class=home-widget>'+blocks.plans+'</div>':'';const body=widgetList.filter(id=>id!=='plans').map(id=>{const html=blocks[id]||(extra.find(x=>x[0]===id)||[])[1]||'';if(!html)return '';return V.wedit?'<div class="home-widget widget-editing" data-widget-id="'+id+'">'+html+'<button type=button class=widget-drag-handle aria-label="Drag widget" title="Hold and drag to rearrange" onpointerdown="widgetPointerDown(event,\''+id+'\')" onpointermove="widgetPointerMove(event)" onpointerup="widgetPointerUp(event)" onpointercancel="widgetPointerCancel(event)"><svg width=18 height=18 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button><button type=button class=widget-close aria-label="Hide widget" title="Hide widget" onclick="event.stopPropagation();widgetHide(\''+id+'\')">✕</button></div>':'<div class=home-widget>'+html+'</div>'}).join('');
-a.innerHTML='<div class=home-top><div class=brand><span class=logo role=img aria-label=Train></span></div><button type=button class=user-chip onclick="userMenu()">'+esc(U.email)+'</button><button class="icon-action '+(V.wedit?'on':'')+'" onclick="toggleHomeLayout()" aria-label="'+(V.wedit?'Done arranging home':'Arrange home widgets')+'" title="'+(V.wedit?'Done':'Arrange widgets')+'">'+(V.wedit?'Done':'⚙')+'</button></div>'+themeRow()+pinnedPlans+'<div class=home-heading><div><div class=eyebrow>YOUR TRAINING SPACE</div><h1 class=home-title>Ready when you are.</h1></div>'+planSelect+'</div>'+(V.wedit?homeWidgetList():'')+(pick?'<div class="workout-hero compact-hero hero-split"><div class=hero-main><div class=eyebrow>'+(activeNow?'IN PROGRESS':'UP NEXT')+'</div><div class=hero-title>'+esc(pick[1].name)+'</div></div><button class=pr onclick="go(\'s\',{s:\''+pick[0]+'\',ed:0})">'+(activeNow?'Resume':'Start')+(activeNow?' · '+done+' sets':'')+' →</button><div class=hero-side'+heroStyle(items.length)+'>'+items.map(([id,p])=>'<button class="hp '+(id===pick[0]?'on':'')+'" onclick="go(\'s\',{s:\''+id+'\',ed:0})">'+esc(p.name)+'</button>').join('')+'</div></div>':'')+body
+a.innerHTML='<div class=home-top><div class=brand><span class=logo role=img aria-label=Train></span></div><button type=button class=user-chip onclick="userMenu()">'+esc(U.email)+'</button><button class="icon-action '+(V.wedit?'on':'')+'" onclick="toggleHomeLayout()" aria-label="'+(V.wedit?'Done arranging home':'Arrange home widgets')+'" title="'+(V.wedit?'Done':'Arrange widgets')+'">'+(V.wedit?'Done':'⚙')+'</button></div>'+themeRow()+pinnedPlans+'<div class=home-heading><div><div class=eyebrow>YOUR TRAINING SPACE</div><h1 class=home-title>Ready when you are.</h1></div>'+(pick?'':planSelect)+'</div>'+(V.wedit?homeWidgetList():'')+(pick?'<div class="workout-hero compact-hero hero-split"><div class=hero-main><div class=eyebrow>'+(activeNow?'IN PROGRESS':'UP NEXT')+'</div><div class=hero-title>'+esc(pick[1].name)+'</div></div><button class=pr onclick="go(\'s\',{s:\''+pick[0]+'\',ed:0})">'+(activeNow?'Resume':'Start')+(activeNow?' · '+done+' sets':'')+' →</button><div class=hero-right>'+planSelect+'<div class=hero-side'+heroStyle(items.length)+'>'+items.map(([id,p])=>'<button class="hp '+(id===pick[0]?'on':'')+'" onclick="go(\'s\',{s:\''+id+'\',ed:0})">'+esc(p.name)+'</button>').join('')+'</div></div></div>':'')+body
 
 }function toggleSessionPreset(k){V.sessionPreset=V.sessionPreset===k?'':k;R()}
 function setSessionPreset(k,f,v){v=+v;if(k==='timer')CF.lead=v;else{CF[f]=v;if(f==='rl'&&CF.rh<=v)CF.rh=Math.min(150,v+5);if(f==='rh'&&CF.rl>=v)CF.rl=Math.max(40,v-5)}sv();CF.planRules=CF.planRules||{};CF.planRules[curPlan()]=Object.assign({},CF.planRules[curPlan()],{lead:CF.lead,rl:CF.rl,rh:CF.rh});sv();R()}
@@ -511,7 +710,7 @@ function toggleExerciseTUT(id){V.tutEditId=V.tutEditId===id?'':id;R()}
 function sessionTutControls(id,e){const lo=+(e.rl||CF.rl),hi=+(e.rh||CF.rh),open=V.tutEditId===id;return '<div class=exercise-tut>Target TUT: '+lo+'–'+hi+' sec <button type=button class=icon-action onclick="event.stopPropagation();toggleExerciseTUT(\''+id+'\')" aria-label="Adjust exercise TUT">⚙</button></div>'+(open?'<div class=exercise-tut-editor onclick="event.stopPropagation()">From <select onchange="setExerciseTUT(\''+id+'\',\'rl\',this.value)">'+RNG.map(v=>'<option value='+v+' '+(lo===v?'selected':'')+'>'+v+'</option>').join('')+'</select> to <select onchange="setExerciseTUT(\''+id+'\',\'rh\',this.value)">'+RNG.map(v=>'<option value='+v+' '+(hi===v?'selected':'')+'>'+v+'</option>').join('')+'</select><button type=button onclick="resetExerciseTUT(\''+id+'\')">Use default</button></div>':'')}
 function vSess(a){const p=ST.rt[V.s];if(!p)return go('h');
 a.innerHTML='<button class=back onclick="sessBack()">Back</button>'+rulesTop()+'<div class=eyebrow>WORKOUT</div><h2>'+esc(p.name)+'</h2>'+(V.ed?'<button class=pr style="width:100%;margin-top:8px" onclick="P={q:\'\',eq:\'All\',muscle:\'All\',more:false,show:planPreset(),selected:{},targets:{},sets:{}};go(\'p\',{m:\'add\'})">Exercise library</button>':'')+(V.ed?'':wuUI(p))+'<div class=mu>'+td()+(L[key(V.s)]&&L[key(V.s)].st?' · Started '+tm(L[key(V.s)].st):'')+'</div>'+
-p.ids.map((id,i)=>{const e=ST.ex[id]||{name:'(missing)',ty:'s'};return V.ed?'<div class="row exercise-row"><b>'+esc(e.name)+'</b><button onclick="mv('+i+',-1)">↑</button><button onclick="mv('+i+',1)">↓</button><button onclick="sw('+i+')">Swap</button><button onclick="rm('+i+')">×</button>'+exBar(id)+exQuick(id,e)+'</div>':'<div class="row c exercise-row" onclick="go(\'x\',{id:\''+id+'\',ix:'+i+'})"><span class=mu>'+String(i+1).padStart(2,'0')+'</span><b>'+esc(e.name)+'</b><span class="pill '+(cnt(V.s,id)>=labs(id).length?'ok':'')+'">'+cnt(V.s,id)+'/'+labs(id).length+'</span></div>'}).join('')+
+p.ids.map((id,i)=>{const e=ST.ex[id]||{name:'(missing)',ty:'s'};return V.ed?'<div class="row exercise-row"><b>'+esc(e.name)+'</b><button onclick="mv('+i+',-1)">↑</button><button onclick="mv('+i+',1)">↓</button><button onclick="sw('+i+')">Swap</button><button onclick="rm('+i+')">×</button>'+exQuick(id,e)+'</div>':'<div class="row c exercise-row" onclick="go(\'x\',{id:\''+id+'\',ix:'+i+'})"><span class=mu>'+String(i+1).padStart(2,'0')+'</span><b>'+esc(e.name)+'</b><span class="pill '+(cnt(V.s,id)>=labs(id).length?'ok':'')+'">'+cnt(V.s,id)+'/'+labs(id).length+'</span></div>'}).join('')+
 clUI(p)+(V.ed?rtEd()+'<button style="width:100%;margin-top:8px" onclick="toast(\'Routine saved\');go(\'s\',{ed:0})">Done editing</button><button style="width:100%;margin-top:8px" onclick="renS()">Rename session</button><button class=danger style="width:100%;margin-top:8px" onclick="delS()">Delete session</button>':'<button class=pr style="width:100%;margin-top:8px" onclick="fin()">Finish and save session</button><button style="width:100%;margin-top:8px" onclick="copyLog(\''+V.s+'\')">Copy session log</button><button style="width:100%;margin-top:8px" onclick="go(\'s\',{ed:1})">Edit routine</button><button class=danger style="width:100%;margin-top:8px" onclick="delS()">Delete session</button>'+impSUI())}
 
 const sv2=()=>wr('rt/'+V.s,ST.rt[V.s]);
@@ -637,7 +836,7 @@ function setGoalUI(id,e){const goal=(e.repMode||'none')!=='none',rest=rstOf(e)>0
 const exBar=id=>{const t=labs(id).length,d=Math.min(t,ar(((L[key(V.s)]||{}).e||{})[id]).filter(z=>z&&dn(z)).length);return'<div class=ex-prog role=progressbar aria-valuenow='+d+' aria-valuemax='+t+'><i style="width:'+(t?d/t*100:0)+'%"></i></div>'};
 function userMenu(){popup('<h2>Account</h2><p class=sm>'+esc(U.email)+'</p><div class=modal-actions><button class=danger onclick="cancelAddP();out()">Log out</button><button onclick="cancelAddP()">Cancel</button></div>')}
 function vEx(a){pfill(V.id);const id=V.id,e=ST.ex[id],[rl,rh]=rng(id),ids=ST.rt[V.s].ids,s=sets(V.s,id),l=last(id),lb=labs(id);
-a.innerHTML=`<button class=back onclick="goBack()">Back</button>${rulesTop()}<h2>${esc(e.name)}</h2>${exBar(id)}${noteOf(e)?`<div class=card>${esc(noteOf(e))}</div>`:''}
+a.innerHTML=`<button class=back onclick="goBack()">Back</button>${rulesTop()}<h2>${esc(e.name)}</h2>${noteOf(e)?`<div class=card>${esc(noteOf(e))}</div>`:''}
 <div class=ex-controls>
 <div class=tm-grid>${[['Start in','ld',`ue('ld',+this.value);R()`,[3,5,8,10,15,20,25,30,45,60],+(e.ld||CF.lead)],['TUT from','rl',`rgs('rl',this.value)`,RNG,rl],['TUT to','rh',`rgs('rh',this.value)`,RNG,rh]].map(([l,k,f,a,c])=>`<div class=stp-cell><span>${l}</span>${stepper(`adjustExValue('${k}',`,`<select aria-label="${l}" onchange="${f}">${opt([...new Set([...a,c])].sort((x,y)=>x-y),c)}</select>`,l)}</div>`).join('')}</div>
 <div class=stop-row><span>Stop −</span>${[0,1,2].map(i=>{const c=(CF.tr||[5,7,10])[i];return stepper(`stepTrim(${i},`,`<select aria-label="Stop trim ${i+1}" onchange="setTrim(${i},this.value)">${opt([...new Set([0,1,2,3,4,5,6,7,8,10,12,15,c])].sort((x,y)=>x-y),c)}</select>`,'Stop '+(i+1))}).join('')}<button class=warn onclick="wakeS()">Test sound</button><button class="${V.gx===id?'on':''}" onclick="V.gx=V.gx===V.id?'':V.id;R()" aria-label="Exercise settings">&#9881;&#xFE0E;</button></div>${rstOf(e)?`<div class=rest-chip>Rest between sets <b>${mmLbl(rstOf(e))}</b></div>`:''}
@@ -678,7 +877,7 @@ function alt(){const e=ST.ex[V.id];ue('ty',e.ty.length>1?e.ty[0]:e.ty+'a');const
 function ue(f,v){const e=ST.ex[V.id];e[f]=v;wr('ex/'+V.id,e)}
 const has=o=>Object.values((o&&o.e)||{}).some(a=>ar(a).some(isd));
 const hist=()=>Object.keys(L).sort().reverse().filter(k=>has(L[k]));
-const fd=d=>!/\d{4}-\d\d-\d\d/.test(d)?'No date':new Date(String(d).match(/\d{4}-\d\d-\d\d/)[0]+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const fd=d=>!/\d{4}-\d\d-\d\d/.test(d)?'No date':new Date(String(d).match(/\d{4}-\d\d-\d\d/)[0]+'T12:00:00').toLocaleDateString({zh:'zh-CN',ru:'ru-RU'}[CF.lang],{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 function metricStats(f){
   const fields=f==='all'?bodyChartIds():[f],units={w:'kg',sp:'h',sq:'',liq:'ml',fbg:'mmol/L',steps:'steps',bf:'%',caf:'mg'},today=td(),shift=n=>{const d=new Date(today+'T12:00:00');d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)},avg=(key,from,to)=>{const vals=Object.keys(D).filter(k=>k>=from&&k<=to&&(key==='liq'?ar(D[k].liq).length>0:nn(D[k][key])>0)).map(k=>metricValue(k,key)).filter(Number.isFinite);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null},fmt=(v,key)=>v==null?'—':key==='sq'?SQ[Math.max(0,Math.min(4,Math.round(v)-1))]:key==='liq'?Math.round(v)+' ml':key==='steps'||key==='caf'?Math.round(v)+' '+units[key]:v.toFixed(1)+' '+units[key];
   return '<div class="metric-stats-wrap '+(fields.length===1?'metric-stats-single':'')+'">'+fields.map(key=>{const a7=avg(key,shift(6),today),a14=avg(key,shift(13),today),prev=avg(key,shift(27),shift(14)),delta=a14!=null&&prev!=null?a14-prev:null,weekly=[0,1,2,3].map(i=>{const from=shift((i+1)*7-1),to=shift(i*7);return {label:i===0?'Last 7 days':i+' wk ago',v:avg(key,from,to)}});let averages=key==='w'?'<div><span>7-day avg</span><b>'+fmt(a7,key)+'</b></div><div><span>14-day avg</span><b>'+fmt(a14,key)+'</b></div><div><span>vs previous 14</span><b>'+(delta==null?'—':(delta>0?'+':'')+delta.toFixed(1)+' '+units[key])+'</b></div>':key==='sp'?'<div><span>Sleep 7-day avg</span><b>'+fmt(a7,key)+'</b></div><div><span>Sleep 14-day avg</span><b>'+fmt(a14,key)+'</b></div>':key==='sq'?'<div><span>Quality 7-day avg</span><b>'+fmt(a7,key)+'</b></div>':'<div><span>Daily avg · 7d</span><b>'+fmt(a7,key)+'</b></div><div><span>Daily avg · 14d</span><b>'+fmt(a14,key)+'</b></div><div><span>vs previous 14</span><b>'+(delta==null?'—':(delta>0?'+':'')+Math.round(delta*(key==='bf'||key==='fbg'?10:1))/(key==='bf'||key==='fbg'?10:1)+' '+units[key])+'</b></div>';return '<div class="card metric-stats"><b>'+MDEF[key][0]+'</b><div class="metric-averages">'+averages+'</div><div class="weekly-averages"><b>Weekly averages</b><small>Change compared with the week before</small>'+weekly.map((w,i)=>'<div class="weekly-row"><span>'+w.label+'</span><b>'+fmt(w.v,key)+'</b><span class="mu">'+(i&&w.v!=null&&weekly[i-1].v!=null&&weekly[i-1].v>0?(w.v-weekly[i-1].v>0?'+':'')+((w.v-weekly[i-1].v)/weekly[i-1].v*100).toFixed(1)+'%':'')+'</span></div>').join('')+'</div></div>'}).join('')+'</div>'
@@ -776,7 +975,7 @@ function tick(){const n=performance.now(),ph=$('#ph'),sc=$('#sc');if(!ph||!T)ret
 if(T.s==='lead'){const rem=Math.ceil(T.ld-(n-T.t0)/1000);
 if(rem<=0){T.s='run';T.r0=n;const g=Date.now();T.rs=LE&&g-LE<36e5?Math.round((g-LE)/1000):0;btUI();return}
 if(rem!==T.rem){T.rem=rem;if(rem<=3){beep(600,.06);say(String(rem))}}
-ph.textContent='Get ready';ph.style.fontSize='min(14vw,64px)';sc.textContent=rem;return}
+$('#bar i').style.width=Math.min(100,(n-T.t0)/10/T.ld)+'%';ph.textContent='Get ready';ph.style.fontSize='min(14vw,64px)';sc.textContent=rem;return}
 const [lo,hi]=rng(V.id),el=(n-T.r0)/1000,u=+CF.u,h=+CF.h,d=+CF.d,c=u+h+d,rep=Math.floor(el/c),p=el%c,
 w=p<u?0:p<u+h?1:2,ps=w===0?0:w===1?u:u+h,len=[u,h,d][w],sec=Math.floor(p-ps)+1,k=rep+'_'+w;
 T.el=el;T.rep=rep;
@@ -803,7 +1002,7 @@ o.innerHTML=`<div class=cf>${Array.from({length:40},()=>`<i style="left:${(Math.
 <svg id=tr viewBox="0 0 120 120"><defs><linearGradient id=gd x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#ffe08a"/><stop offset=.5 stop-color="#f2b13c"/><stop offset=1 stop-color="#b8791a"/></linearGradient></defs><path d="M30 14h60v26c0 22-13 36-30 36S30 62 30 40z" fill="url(#gd)"/><path d="M30 22H14c0 20 8 32 22 36M90 22h16c0 20-8 32-22 36" fill="none" stroke="url(#gd)" stroke-width="7" stroke-linecap="round"/><rect x="53" y="74" width="14" height="18" fill="url(#gd)"/><rect x="36" y="92" width="48" height="12" rx="4" fill="url(#gd)"/><path d="M60 26l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff6d6" opacity=".9"/></svg>
 <div id=pt>New PR!</div><div id=pn>${esc(name)}</div><div id=pd>${tx}</div><div class="sm mu">Tap to close</div>`;
 o.onclick=()=>o.remove();document.body.append(o);setTimeout(()=>o.remove(),4500);fanfare();try{navigator.vibrate&&navigator.vibrate([60,40,60,40,160])}catch(e){}}
-const ym=d=>d.slice(0,7),mlab=m=>new Date(m+'-15T12:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'}),pm=(m,n)=>{const q=m.split('-').map(Number),d=new Date(q[0],q[1]-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const ym=d=>d.slice(0,7),mlab=m=>new Date(m+'-15T12:00:00').toLocaleDateString({zh:'zh-CN',ru:'ru-RU'}[CF.lang],{month:'long',year:'numeric'}),pm=(m,n)=>{const q=m.split('-').map(Number),d=new Date(q[0],q[1]-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 function mst(m,S){const ks=Object.keys(L).filter(k=>(L[k].date||'').startsWith(m)&&has(L[k])),it=S.filter(x=>x.k.startsWith(m)),bw=Object.keys(D).filter(k=>k.startsWith(m)&&nn(D[k].w)>0).map(k=>nn(D[k].w));
 return{n:ks.length,time:ks.reduce((s,k)=>{const o=L[k];return s+(o.st&&o.en&&o.en>o.st?o.en-o.st:0)},0),sets:it.length,vol:it.reduce((s,x)=>s+x.m.w*x.m.r,0),prs:it.filter(x=>x.p).length,bw:bw.length?bw.reduce((s,v)=>s+v,0)/bw.length:null}}
 function progressNav(active){const items=[['mo','Monthly summary'],['re','Monthly report'],['cmp','30-day comparison'],['body','Body & water']];return '<div class="progress-shortcuts" role=tablist aria-label="Progress views">'+items.map(([id,label])=>{const action=id==='body'?"goRep('hi',{hm:'m',metric:'all',chartOpen:true})":"goRep('"+id+"')";return '<button role=tab class="'+(active===id?'on':'')+'" aria-selected="'+(active===id)+'" onclick="'+action+'">'+label+'</button>'}).join('')+'</div>'}
@@ -844,7 +1043,7 @@ function shStr(v,d,t){return v.replace(/#([0-9a-f]{6})\b/gi,(m,h)=>h.toLowerCase
 function paint(el){if(!el.getAttribute)return;const t=curTheme(),d=t==='lime'?0:Math.round(hueRgb(THEMES[t][1],THEMES[t][2],THEMES[t][3])-84);[el,...el.querySelectorAll('[stroke],[fill],[stop-color],[style]')].forEach(x=>['stroke','fill','stop-color','style'].forEach(a=>{const v=x.getAttribute(a);if(!v)return;const ok=x._o&&x._o[a],base=ok&&ok.n===v?ok.o:v,n=d?shStr(base,d,t):base;if(n!==v){x._o=x._o||{};x._o[a]={o:base,n};x.setAttribute(a,n)}}))}
 function applyTheme(){const t=curTheme(),h=hexOf(t),rgb=THEMES[t].slice(1).join(',');CSS0.forEach(([el,css])=>{el.textContent=t==='lime'?css:css.replace(ACC,'$1'+h).replace(/rgba\(193,\s*243,\s*107/g,'rgba('+rgb)});paint(document.body);painted=h}
 function setTheme(t){CF.theme=t;sv();applyTheme();R()}
-function themeRow(){if(typeof THEMES==='undefined'||!THEMES)return'';return '<details class=theme-pick '+(V.thm?'open':'')+' ontoggle="V.thm=this.open"><summary>Colour</summary><div class=theme-row role=group aria-label="Colour theme">'+Object.entries(THEMES).map(([k,v])=>'<button type=button aria-label="'+v[0]+' theme" aria-pressed='+(k===curTheme())+' style="background:rgb('+v.slice(1).join(',')+')!important" onclick="setTheme(\''+k+'\')"></button>').join('')+'</div></details>'}
+function themeRow(){if(typeof THEMES==='undefined'||!THEMES)return'';return '<details class=theme-pick '+(V.thm?'open':'')+' ontoggle="V.thm=this.open"><summary>Color theme</summary><div class=theme-row role=group aria-label="Colour theme">'+Object.entries(THEMES).map(([k,v])=>'<button type=button aria-label="'+v[0]+' theme" aria-pressed='+(k===curTheme())+' style="background:rgb('+v.slice(1).join(',')+')!important" onclick="setTheme(\''+k+'\')"></button>').join('')+'</div></details><div class=lang-pick><select aria-label="Language" onchange="setLang(this.value)">'+[['en','English'],['zh','中文'],['ru','Русский']].map(([k,n])=>'<option value='+k+((CF.lang||'en')===k?' selected':'')+'>'+n+'</option>').join('')+'</select></div>'}
 let themed='lime';new MutationObserver(m=>{if(themed!==curTheme()){themed=curTheme();applyTheme()}if(themed!=='lime')m.forEach(r=>r.addedNodes.forEach(paint))}).observe(document.body,{childList:true,subtree:true});
 if(curTheme()!=='lime'){themed=curTheme();applyTheme();R&&U&&R()}else if(typeof U!=='undefined'&&U&&V.v==='h')R();
 const TUT=[
@@ -871,7 +1070,7 @@ function tutClose(){const o=document.getElementById('tutOv');if(o)o.remove();if(
 function tutAuto(){if(!CF.tutDone&&U&&V.v==='h'&&!document.getElementById('tutOv')&&!document.querySelector('.loading-screen'))tutOpen(0)}
 setTimeout(function tt(){tutAuto();if(!CF.tutDone)setTimeout(tt,4000)},3500);
 
-function wRecent(){const ks=Object.keys(D).filter(k=>nn((D[k]||{}).w)>0).sort().reverse();if(!ks.length)return'';const sd=k=>new Date(k+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}),sg=x=>x>0?'+':x<0?'\u2212':'';const rows=ks.slice(0,3).map((k,i)=>{const w=+D[k].w,p=ks[i+1]?+D[ks[i+1]].w:null;let c='\u2014',cl='';if(p){const d=w-p,r=d/p*100;cl=d>0?'up':d<0?'dn':'';c=sg(d)+Math.abs(+d.toFixed(2))+' kg \u00b7 '+sg(r)+Math.abs(+r.toFixed(1))+'%'}return'<div class=wr><span>'+sd(k)+'</span><b>'+esc(D[k].w)+' kg</b><i class=\"'+cl+'\">'+c+'</i></div>'}).join('');return'<div class=wrecent><div class=wr-head><span>Last weigh-ins, change vs previous entry</span></div>'+rows+'</div>'}
+function wRecent(){const ks=Object.keys(D).filter(k=>nn((D[k]||{}).w)>0).sort().reverse();if(!ks.length)return'';const sd=k=>new Date(k+'T12:00:00').toLocaleDateString({zh:'zh-CN',ru:'ru-RU'}[CF.lang],{weekday:'short',day:'numeric',month:'short'}),sg=x=>x>0?'+':x<0?'\u2212':'';const rows=ks.slice(0,3).map((k,i)=>{const w=+D[k].w,p=ks[i+1]?+D[ks[i+1]].w:null;let c='\u2014',cl='';if(p){const d=w-p,r=d/p*100;cl=d>0?'up':d<0?'dn':'';c=sg(d)+Math.abs(+d.toFixed(2))+' kg \u00b7 '+sg(r)+Math.abs(+r.toFixed(1))+'%'}return'<div class=wr><span>'+sd(k)+'</span><b>'+esc(D[k].w)+' kg</b><i class=\"'+cl+'\">'+c+'</i></div>'}).join('');return'<div class=wrecent><div class=wr-head><span>Last weigh-ins, change vs previous entry</span></div>'+rows+'</div>'}
 
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
