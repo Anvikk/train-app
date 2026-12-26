@@ -663,9 +663,98 @@ Weight (kg)|体重 (kg)|Вес (кг)
 Weight (lb)|体重 (lb)|Вес (фунты)`.split('\n').forEach(r=>{const [e,z,u]=r.split('|');I18N[e]={zh:z,ru:u}});
 const I18L={};Object.keys(I18N).forEach(k=>I18L[k.toLowerCase()]=I18N[k]);
 const askC=window.confirm.bind(window);window.confirm=m=>askC((I18N[m]&&I18N[m][CF.lang])||m);
-const NUMT=[[/^Copied to (\d+) sessions?$/,'已复制到 $1 个课次','Скопировано в занятия: $1'],[/^Rules saved for (.+)$/,'已保存 $1 的规则','Правила сохранены: $1'],[/^Rep (\d+)$/,'第 $1 次','Повтор $1'],[/^Keep going to (\d+) s$/,'坚持到 $1 秒','Держите до $1 с'],[/^Past (\d+) s$/,'超过 $1 秒','Больше $1 с'],[/^(.+), set (.+)$/,'$1，第 $2 组','$1, подход $2'],[/^(\d+) plans? · (\d+) sessions?$/,'$1 个计划 · $2 个课次','Планов: $1 · занятий: $2'],[/^(\d+) sessions?, newest first$/,'$1 次训练，最新优先','Тренировок: $1, сначала новые'],[/^Last logged: (.+)$/,'最近记录：$1','Последняя запись: $1'],[/^PR sets: (.+) vs (.+)$/,'纪录组：$1 对 $2','Рекордные подходы: $1 против $2'],[/^last 30d (.+)$/,'近30天 $1','за 30 дней $1'],[/^vs (.+) last 30d$/,'对比前30天 $1','против $1 за прошлые 30 дней'],[/^prev (.+)$/,'之前 $1','ранее $1'],[/^First (.+), latest (.+)$/,'首次 $1，最近 $2','Первый $1, последний $2'],[/^(\d+) s to next set$/,'$1 秒后下一组','$1 с до подхода'],[/^(\d+) sets done$/,'已完成 $1 组','Выполнено подходов: $1'],[/^Resume(?: · (\d+) sets?)? →$/,'继续 · $1 组 →','Продолжить · $1 подх. →'],[/^Y: (.+) · X: date, last 30 days$/,'纵轴：$1 · 横轴：日期（30天）','Y: $1 · X: дата, 30 дней'],[/^(\d+) sets?$/,'$1 组','Подходы: $1'],[/^(\d+) min$/,'$1 分钟','$1 мин'],[/^(\d+) sessions?$/,'$1 个课次','Занятий: $1'],[/^(\d+) wk ago$/,'$1 周前','$1 нед. назад'],[/^(\d+) ex$/,'$1 个动作','$1 упр.'],[/^Rest (.+ (?:min|s))$/,'休息 $1','Отдых $1'],[/^([\d–-]+) reps$/,'$1 次','$1 повт.'],[/^(.+) · (\d+) exercises?$/,'$1 · $2 个动作','$1 · упр.: $2'],[/^Month report — (.+)$/,'月度报告 — $1','Отчёт за месяц — $1'],[/^Weight ([\d.]+ (?:kg|lb))$/,'体重 $1','Вес $1'],[/^Sleep ([\d.]+ h)$/,'睡眠 $1','Сон $1']];
-const trNum=(k,l)=>{for(const [r,z,u] of NUMT)if(r.test(k)){const out=k.replace(r,l==='zh'?z:u),m=k.match(/^Y: (.+) · X:/);return m&&I18N[m[1]]?out.replace(m[1],I18N[m[1]][l]):out}return''};
-function trNode(n){const l=CF.lang;if(!l||l==='en'||!n)return;const one=t=>{const p=t.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;const k=t.nodeValue.trim(),v=(I18N[k]&&I18N[k][l])||trNum(k,l)||(k===k.toUpperCase()&&I18L[k.toLowerCase()]&&I18L[k.toLowerCase()][l].toUpperCase());if(v&&v!==k)t.nodeValue=t.nodeValue.replace(k,v)};if(n.nodeType===3)return one(n);if(n.nodeType!==1)return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())one(t)}
+`Barbell back squat|杠铃颈后深蹲|Приседания со штангой на спине
+Barbell front squat|杠铃颈前深蹲|Фронтальные приседания
+Romanian deadlift|罗马尼亚硬拉|Румынская тяга
+Conventional deadlift|传统硬拉|Становая тяга
+Barbell hip thrust|杠铃臀推|Ягодичный мост со штангой
+Dumbbell goblet squat|哑铃高脚杯深蹲|Гоблет-присед
+Dumbbell split squat|哑铃分腿蹲|Сплит-присед с гантелями
+Dumbbell Romanian deadlift|哑铃罗马尼亚硬拉|Румынская тяга с гантелями
+Leg press|腿举|Жим ногами
+Hack squat|哈克深蹲|Гакк-присед
+Leg extension|腿屈伸|Разгибание ног
+Seated leg curl|坐姿腿弯举|Сгибание ног сидя
+Seated calf raise|坐姿提踵|Подъём на носки сидя
+Plate-loaded leg press|挂片腿举机|Жим ногами в тренажёре с дисками
+Plate-loaded hack squat|挂片哈克深蹲|Гакк-присед с дисками
+Cable pull-through|绳索胯下提拉|Протяжка на блоке
+Barbell bench press|杠铃卧推|Жим штанги лёжа
+Incline barbell press|上斜杠铃卧推|Жим штанги на наклонной
+Dumbbell bench press|哑铃卧推|Жим гантелей лёжа
+Incline dumbbell press|上斜哑铃卧推|Жим гантелей на наклонной
+Dumbbell fly|哑铃飞鸟|Разводка гантелей
+Machine chest press|器械推胸|Жим от груди в тренажёре
+Plate-loaded chest press|挂片推胸机|Жим от груди с дисками
+Cable fly|绳索夹胸|Сведение в кроссовере
+Barbell row|杠铃划船|Тяга штанги в наклоне
+One-arm dumbbell row|单臂哑铃划船|Тяга гантели одной рукой
+Chest-supported dumbbell row|俯卧支撑哑铃划船|Тяга гантелей с упором грудью
+Lat pulldown machine|高位下拉机|Тяга верхнего блока (тренажёр)
+Seated row machine|坐姿划船机|Горизонтальная тяга в тренажёре
+Plate-loaded low row|挂片低位划船|Нижняя тяга с дисками
+Plate-loaded high row|挂片高位划船|Верхняя тяга с дисками
+Cable lat pulldown|绳索高位下拉|Тяга верхнего блока
+Seated cable row|坐姿绳索划船|Тяга нижнего блока сидя
+Straight-arm pulldown|直臂下压|Пуловер на блоке прямыми руками
+Barbell overhead press|杠铃推举|Жим штанги стоя
+Dumbbell shoulder press|哑铃肩推|Жим гантелей над головой
+Dumbbell lateral raise|哑铃侧平举|Махи гантелями в стороны
+Machine shoulder press|器械肩推|Жим на плечи в тренажёре
+Machine lateral raise|器械侧平举|Махи в тренажёре
+Cable lateral raise|绳索侧平举|Махи на блоке
+Barbell curl|杠铃弯举|Сгибание рук со штангой
+Dumbbell curl|哑铃弯举|Сгибание рук с гантелями
+Hammer curl|锤式弯举|Молотковые сгибания
+Overhead dumbbell triceps extension|哑铃颈后臂屈伸|Французский жим гантели из-за головы
+Machine preacher curl|器械牧师凳弯举|Сгибание на скамье Скотта в тренажёре
+Rope triceps pushdown|绳索三头下压|Разгибание на трицепс с канатом
+Cable curl|绳索弯举|Сгибание рук на блоке
+Overhead cable triceps extension|绳索过头臂屈伸|Разгибание на блоке из-за головы
+Barbell rollout|杠铃健腹滚动|Раскатка со штангой
+Cable crunch|绳索卷腹|Скручивания на блоке
+Leg curl|腿弯举|Сгибание ног
+Hammer Strength incline chest press|悍马上斜推胸|Жим на наклонной Hammer Strength
+Chest-supported incline row|上斜俯卧划船|Тяга с упором грудью на наклонной
+Cable rope pushdown|绳索下压|Разгибание с канатом на блоке
+Single-leg extension|单腿屈伸|Разгибание одной ноги
+V squat (or hack squat)|V型深蹲（或哈克深蹲）|V-присед (или гакк)
+Hammer Strength iso-lateral low row|悍马单边低位划船|Изолатеральная нижняя тяга Hammer
+Hammer Strength shoulder press|悍马肩推|Жим на плечи Hammer Strength
+Seated cable fly|坐姿绳索夹胸|Сведение на блоках сидя
+Cable rope hammer curl|绳索锤式弯举|Молотковые сгибания с канатом
+Hammer Strength iso-lateral high row (or cable pulldown)|悍马单边高位划船（或高位下拉）|Верхняя тяга Hammer (или блок)
+Incline Smith press|上斜史密斯卧推|Жим в Смите на наклонной
+Chest-supported reverse fly|俯卧支撑反向飞鸟|Обратная разводка с упором грудью
+Single-arm cable pushdown, neutral grip|单臂绳索下压（对握）|Разгибание одной рукой, нейтральный хват
+Seated incline dumbbell curl|上斜坐姿哑铃弯举|Сгибания сидя на наклонной скамье`.split('\n').forEach(r=>{const [e,z,u]=r.split('|');I18N[e]={zh:z,ru:u}});
+const ZN=["有坐姿机就用坐姿，否则用俯卧。俯卧时髋部压紧垫子，下背不要拱起。", "背和髋贴紧靠垫。脚稍高稍宽，脚跟踩实。下蹲深度以骨盆不动为限，底部不要翻臀。", "顶端稍停。下放全程控制。", "尽量用对握。肩胛后缩下沉。底部幅度略小，只做无痛范围。接近锁定前停止。", "每次动作前先下沉后缩肩胛。全程胸贴靠垫。用手肘发力拉。", "慢而稳。手肘带动，到肩高停止。右侧不适就换绳索或器械侧平举，并告诉 Jonathan。", "手肘贴紧身体两侧。起始约90度，不要完全屈肘。", "从左腿（较细）开始。右腿次数与左腿一致，不要反过来。", "规则同哈克深蹲。重量由靠垫承受，而不是脊柱。", "每次动作前先下沉后缩肩胛。胸贴靠垫。不要晃动或后仰。", "尽量用对握。无痛范围，锁定前停止。肩膀不适就换第三组侧平举，并告诉 Jonathan。", "手肘微屈。不要在身体后方过度拉伸。", "手肘不动。不要借力摆动。", "每次动作前先下沉后缩肩胛。手肘向下拉向体侧。挺胸。", "凳角约30度。有对握器械就用。史密斯机上底部幅度略小，只做无痛范围。控制下放到胸上方。", "练后束和上背。有益肩部健康。", "从右臂开始，左臂跟右臂一致。用D把手或单头绳，掌心向内。手肘贴身。", "肩靠紧凳背。下放要慢。"],RN=["Сидя, если есть такой тренажёр, иначе лёжа. Лёжа прижимайте таз к подушке, не прогибайте поясницу.", "Спина и таз прижаты. Стопы чуть выше и шире, пятки на платформе. Глубина — пока таз неподвижен, без подкручивания внизу.", "Короткая пауза вверху. Полностью контролируйте опускание.", "Нейтральный хват, если есть. Лопатки назад и вниз. Внизу амплитуда чуть короче, только без боли. Не выпрямляйте до замка.", "Перед каждым повтором лопатки вниз и назад. Грудь на упоре. Тяните локтями.", "Медленно и под контролем. Ведите локтями, до уровня плеч. Если беспокоит правая сторона, замените и сообщите Jonathan.", "Локти прижаты. Начинайте примерно с 90 градусов.", "Начинайте с левой ноги (она тоньше). Правой сделайте столько же, не наоборот.", "Правила как в гакк-приседе. Нагрузку берёт упор, а не позвоночник.", "Перед каждым повтором лопатки вниз и назад. Грудь к упору. Без раскачки.", "Нейтральный хват, если есть. Без боли, не до замка. Если болит плечо, замените на 3-й подход махов и сообщите Jonathan.", "Мягкие локти. Не уводите руки глубоко за корпус.", "Локти неподвижны. Без раскачки.", "Перед каждым повтором лопатки вниз и назад. Локти вниз к бокам. Грудь вперёд.", "Скамья около 30 градусов. Нейтральный хват, если есть. В Смите внизу амплитуда чуть короче. Опускайте под контролем до груди.", "Задние дельты и верх спины. Полезно для плеч.", "Начинайте с правой руки, левой повторите. D-рукоять, ладонь внутрь, локоть у бока.", "Плечи прижаты к скамье. Опускайте медленно."];
+let notesDone=0;const addNotes=()=>{if(notesDone)return;notesDone=1;[...new Set(SEED.map(x=>x[3]).filter(Boolean))].forEach((n,i)=>{I18N[n]={zh:ZN[i],ru:RN[i]}})};
+`Rest|休息|Отдых
+Session|课次|Занятие
+Default|默认|По умолчанию
+Barbell|杠铃|Штанга
+Dumbbell|哑铃|Гантели
+Machine|固定器械|Тренажёр
+Plate loaded|挂片器械|С дисками
+Pulley|绳索|Блок
+Other|其他|Другое
+Body part|部位|Часть тела
+EXERCISE LIBRARY|动作库|БИБЛИОТЕКА УПРАЖНЕНИЙ
+Build your session|编排训练|Соберите занятие
+Back to session|返回课次|К занятию
+Create and add|创建并添加|Создать и добавить
+Create custom exercise|创建自定义动作|Своё упражнение
+Set options|组设置|Параметры подходов
+Include warm-up set|包含热身组|Разминочный подход
+Add drop set|添加递减组|Добавить дроп-сет
+No side split|不分左右|Без разделения сторон`.split('\n').forEach(r=>{const [e,z,u]=r.split('|');I18N[e]={zh:z,ru:u}});
+const UNITS={kg:['公斤','кг'],lb:['磅','фунт'],ml:['毫升','мл'],min:['分钟','мин'],s:['秒','с'],h:['小时','ч'],reps:['次','повт.']};
+const trU=(t,l)=>{const i=l==='zh'?0:1;if(UNITS[t])return UNITS[t][i];return t.replace(/(\d)(\s?)(kg|lb|ml|min|reps|s|h)(?![A-Za-zА-Яа-я])/g,(m,d,sp,u)=>d+sp+UNITS[u][i]).replace(/\bSet (\d+)\b/g,(m,n)=>i?'Подход '+n:'第'+n+'组').replace(/\bSession ([A-Z])\b/g,(m,n)=>(i?'Занятие ':'课次 ')+n)};
+const NUMT=[[/^(\d+) sets? · (.+) · (.+)$/,'$1 组 · $2 · $3','Подходы: $1 · $2 · $3'],[/^(\d+) exercises$/,'$1 个动作','Упражнений: $1'],[/^Add selected \((\d*)\)?$/,'添加所选 ($1','Добавить выбранные ($1'],[/^Copied to (\d+) sessions?$/,'已复制到 $1 个课次','Скопировано в занятия: $1'],[/^Rules saved for (.+)$/,'已保存 $1 的规则','Правила сохранены: $1'],[/^Rep (\d+)$/,'第 $1 次','Повтор $1'],[/^Keep going to (\d+) s$/,'坚持到 $1 秒','Держите до $1 с'],[/^Past (\d+) s$/,'超过 $1 秒','Больше $1 с'],[/^(.+), set (.+)$/,'$1，第 $2 组','$1, подход $2'],[/^(\d+) plans? · (\d+) sessions?$/,'$1 个计划 · $2 个课次','Планов: $1 · занятий: $2'],[/^(\d+) sessions?, newest first$/,'$1 次训练，最新优先','Тренировок: $1, сначала новые'],[/^Last logged: (.+)$/,'最近记录：$1','Последняя запись: $1'],[/^PR sets: (.+) vs (.+)$/,'纪录组：$1 对 $2','Рекордные подходы: $1 против $2'],[/^last 30d (.+)$/,'近30天 $1','за 30 дней $1'],[/^vs (.+) last 30d$/,'对比前30天 $1','против $1 за прошлые 30 дней'],[/^prev (.+)$/,'之前 $1','ранее $1'],[/^First (.+), latest (.+)$/,'首次 $1，最近 $2','Первый $1, последний $2'],[/^(\d+) s to next set$/,'$1 秒后下一组','$1 с до подхода'],[/^(\d+) sets done$/,'已完成 $1 组','Выполнено подходов: $1'],[/^Resume(?: · (\d+) sets?)? →$/,'继续 · $1 组 →','Продолжить · $1 подх. →'],[/^Y: (.+) · X: date, last 30 days$/,'纵轴：$1 · 横轴：日期（30天）','Y: $1 · X: дата, 30 дней'],[/^(\d+) sets?$/,'$1 组','Подходы: $1'],[/^(\d+) min$/,'$1 分钟','$1 мин'],[/^(\d+) sessions?$/,'$1 个课次','Занятий: $1'],[/^(\d+) wk ago$/,'$1 周前','$1 нед. назад'],[/^(\d+) ex$/,'$1 个动作','$1 упр.'],[/^Rest (.+ (?:min|s))$/,'休息 $1','Отдых $1'],[/^([\d–-]+) reps$/,'$1 次','$1 повт.'],[/^(.+) · (\d+) exercises?$/,'$1 · $2 个动作','$1 · упр.: $2'],[/^Month report — (.+)$/,'月度报告 — $1','Отчёт за месяц — $1'],[/^Weight ([\d.]+ (?:kg|lb))$/,'体重 $1','Вес $1'],[/^Sleep ([\d.]+ h)$/,'睡眠 $1','Сон $1']];
+const trNum=(k,l)=>{for(const [r,z,u] of NUMT)if(r.test(k)){let out=k.replace(r,l==='zh'?z:u);if(/^\d+ sets? · /.test(k))out=out.split(' · ').map(x=>I18N[x]?I18N[x][l]:x).join(' · ');const m=k.match(/^Y: (.+) · X:/);return m&&I18N[m[1]]?out.replace(m[1],I18N[m[1]][l]):out}return''};
+const trText=(k,l)=>{const v=(I18N[k]&&I18N[k][l])||trNum(k,l)||k;return trU(v.replace(/^(.+?)(?=(, | · |$))/,m=>(I18N[m]&&I18N[m][l])||m),l)};
+function trNode(n){const l=CF.lang;if(!l||l==='en'||!n)return;addNotes();if(n.nodeType===1)[n,...n.querySelectorAll('[placeholder]')].forEach(e=>{const h=e.getAttribute&&e.getAttribute('placeholder');if(h){const v=trText(h,l);if(v!==h)e.setAttribute('placeholder',v)}});const one=t=>{const p=t.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;const k=t.nodeValue.trim();if(!k)return;const v=trText(k,l);if(v!==k){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',t.nodeValue);t.nodeValue=t.nodeValue.replace(k,()=>v)}};if(n.nodeType===3)return one(n);if(n.nodeType!==1)return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())one(t)}
 new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(trNode))).observe(document.body,{childList:true,subtree:true});
 function setLang(l){CF.lang=l;sv();document.documentElement.lang=l==='zh'?'zh-CN':l;R()}
 const langCard=()=>'<div class=card><b>Language</b><div class=chips>'+[['en','English'],['zh','中文'],['ru','Русский']].map(([k,n])=>'<button class="'+((CF.lang||'en')===k?'on':'')+'" onclick="setLang(\''+k+'\')">'+n+'</button>').join('')+'</div></div>';
@@ -1049,7 +1138,7 @@ cp(t)}
 function cp(t){const ok=()=>toast('Log copied'),fb=()=>{try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();document.execCommand('copy');a.remove();ok()}catch(e){toast('Copy failed')}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
 function testS(){wakeS()}
 /* sound */
-function say(t){if(CF.cue==='beep'||CF.cue==='off')return;try{const q=speechSynthesis;q.cancel();setTimeout(()=>{try{q.resume();const u=new SpeechSynthesisUtterance(t);u.rate=1.15;q.speak(u)}catch(e){}},40)}catch(e){}}
+function say(t){if(CF.cue==='beep'||CF.cue==='off')return;try{const q=speechSynthesis;q.cancel();setTimeout(()=>{try{q.resume();const l=CF.lang;let w=t;if(l&&l!=='en'){const m=String(t).match(/^Starting in (.+)$/);w=m?(l==='zh'?m[1]+'秒后开始':'Старт через '+m[1]):trText(String(t),l)}const u=new SpeechSynthesisUtterance(w);if(l&&l!=='en')u.lang=l==='zh'?'zh-CN':'ru-RU';u.rate=1.15;q.speak(u)}catch(e){}},40)}catch(e){}}
 function silent(on){try{if(on){if(!SA){const n=8000,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);SA=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));SA.loop=true;SA.setAttribute('playsinline','')}SA.play().catch(()=>{})}else if(SA)SA.pause()}catch(e){}}
 function aud(f){if(CF.sws)silent(true);const bad=!AC||AC.state==='closed';if(bad||f===2||(f&&AC.state!=='running')){if(AC){try{AC.onstatechange=null;AC.close()}catch(e){}}AC=new(window.AudioContext||window.webkitAudioContext)();AL=Date.now()}try{AC.resume()}catch(e){}try{const b=AC.createBuffer(1,1,22050),q=AC.createBufferSource();q.buffer=b;q.connect(AC.destination);q.start(0)}catch(e){}return AC}
 async function wakeS(){try{const m=CF.mus==='pause'||CF.sws?'playback':'transient';if(navigator.audioSession)navigator.audioSession.type=m}catch(e){}try{speechSynthesis.cancel();speechSynthesis.resume()}catch(e){}aud(2);for(let n=0;n<12&&AC.state!=='running';n++)await new Promise(r=>setTimeout(r,100));if(AC.state!=='running'){toast('Sound still blocked ('+AC.state+'). Tap the button again and check the silent switch');return}beep(1000,.3,0,.25);beep(700,.3,.45,.25);beep(400,.3,.9,.25);beep(1300,.11,1.4,.25,'triangle');beep(1300,.11,1.57,.25,'triangle');[0,.2,.4].forEach(x=>beep(260,.15,2.1+x,.22,'sawtooth'));if(CF.cue==='voice'||CF.cue==='counts')say('Sound on');toast('Sound ready: start, hold, end, in range, over range');setTimeout(()=>{if(!T)silent(false)},4500)}
