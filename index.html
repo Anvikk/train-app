@@ -777,7 +777,7 @@ const fg=num('fbg');if(fg!=null&&fg>0&&fg<=30)f.fbg=Math.round(fg*10)/10;
 const cf=num('caf');if(cf!=null&&cf>=0&&cf<=5000)f.caf=Math.round(cf);
 const yok=ys!=null&&ys>=0&&ys<=300000;const keys=Object.keys(f);let yw=num('ywater');if(yw!=null&&yw>0&&yw<20)yw*=1000;const wok=yw!=null&&yw>0&&yw<=15000;if(!keys.length&&!yok&&!wok){toast('Import link had no usable numbers');return}
 keys.forEach(k=>{put('daily/'+d+'/'+k,f[k]);ap('daily/'+d+'/'+k,f[k])});
-if(yok){put('daily/'+ds(1)+'/steps',Math.round(ys));ap('daily/'+ds(1)+'/steps',Math.round(ys))}if(wok){const yd=ds(1),a=ar((D[yd]||{}).liq).filter(x=>!x.hk);a.push({label:'Apple Health',ml:Math.round(yw),at:Date.now(),hk:1});put('daily/'+yd+'/liq',a);ap('daily/'+yd+'/liq',a)}
+if(yok){put('daily/'+ds(1)+'/steps',Math.round(ys));ap('daily/'+ds(1)+'/steps',Math.round(ys))}if(wok){const yd=ds(1),a=[{label:'Apple Health',ml:Math.round(yw),at:Date.now(),hk:1}];put('daily/'+yd+'/liq',a);ap('daily/'+yd+'/liq',a)}
 const nm={w:'weight',bf:'body fat',steps:'steps',sp:'sleep',fbg:'glucose',caf:'caffeine'};toast('Imported from Health: '+keys.map(k=>nm[k]).concat(yok?['yesterday steps']:[],wok?['yesterday water']:[]).join(', '));setTimeout(R,0)}
 /*HASHIMP*/(function(){const chk=()=>{if((location.hash||'').startsWith('#import?'))runImport()};addEventListener('hashchange',chk);addEventListener('pageshow',chk);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});addEventListener('focus',chk)})();
 function healthCard(){const o=esc(location.origin),url=location.origin+'/#import?w=78.4&wu=kg&bf=18.2&ysteps=9200&sp=7.4';const L=[
