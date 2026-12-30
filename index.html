@@ -831,7 +831,7 @@ function healthCard(){const o=esc(location.origin),url=location.origin+'/#import
 'Add <b>Text</b>: <code style="word-break:break-all">'+o+'/#import?w=</code> then tap the variables: weight, <code>&amp;bf=</code> bodyfat, <code>&amp;ysteps=</code> steps, <code>&amp;sp=</code> sleep, <code>&amp;ywater=</code> yesterday’s water. Insert each with <b>Variables</b> in the keyboard bar.',
 'Add <b>Open URLs</b> with that Text. Allow Health access when asked.'];
 return '<section class=card><div class=section-head><h2>Import from Health (iPhone)</h2></div><div class="mu sm">The <b>Import from</b> 📱 button next to the check-in gear runs a Shortcut named <b>'+HSHORT+'</b>. One tap each morning: yesterday\'s steps go to yesterday, and last night\'s sleep, today\'s weight and body fat go to today.</div><ol class="mu sm" style="padding-left:18px;margin:8px 0">'+L.map(x=>'<li style="margin-bottom:6px">'+x+'</li>').join('')+'</ol><div class="mu sm">Use wu=lb if Health shows pounds. Other optional values: fbg, caf, d (date). Test link:</div><input class=w readonly value="'+esc(url)+'" onfocus="this.select()" style="margin-top:6px"></section>'}
-function R(){fixDates();if(document.querySelector('.chart-lifted,.widget-editing.dragging'))return;applyPlanRules();if(V.v!=='hi'&&V.v!=='hd')V.only=0;const a=$('#app'),f={a:vLogin,l:vLoading,h:vHome,s:vSess,x:vEx,p:vPick,hi:vHist,hd:vHD,tk:vTk,eh:vEH,mo:vMo,re:vRep,cmp:vCmp,bo:vBody,cl:vCl,sch:vSch,set:vSet}[V.v];f(a);if(V.v==='hi'&&V.sec==='mo')a.querySelector('h1,h2')?.insertAdjacentHTML('afterend',progressNav('body'));if(U)a.insertAdjacentHTML('beforeend',navUI());if(V.v!=='x')unitFix(a);runImport()}
+function R(){fixDates();if(document.querySelector('.chart-lifted,.widget-editing.dragging'))return;applyPlanRules();if(V.v!=='hi'&&V.v!=='hd')V.only=0;const a=$('#app'),f={a:vLogin,l:vLoading,h:vHome,s:vSess,x:vEx,p:vPick,hi:vHist,hd:vHD,tk:vTk,eh:vEH,mo:vMo,re:vRep,cmp:vCmp,bo:vBody,cl:vCl,sch:vSch,set:vSet,food:a=>vFood(a)}[V.v];f(a);if(V.v==='hi'&&V.sec==='mo')a.querySelector('h1,h2')?.insertAdjacentHTML('afterend',progressNav('body'));if(U)a.insertAdjacentHTML('beforeend',navUI());if(V.v!=='x')unitFix(a);runImport()}
 function vLoading(a){a.innerHTML=document.getElementById('ldt').innerHTML}
 let AM='in',AE='';
 function setAm(m){const e=$('#em');if(e)AE=e.value.trim();AM=m;if(V.v==='a')R();else vLogin($('#app')||document.body)}
@@ -1338,4 +1338,4 @@ function wRecent(){const ks=Object.keys(D).filter(k=>nn((D[k]||{}).w)>0).sort().
 
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
-</script></body></html>
+</script><script src="food.js"></script></body></html>
