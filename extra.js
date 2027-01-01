@@ -34,3 +34,14 @@ addEventListener('pointermove',e=>{const c=document.getElementById('syncChip');i
 const end=()=>{const c=document.getElementById('syncChip');if(drag&&c){const r=c.getBoundingClientRect();try{localStorage.setItem(KEY,JSON.stringify([r.left,r.top]))}catch(e){}}drag=null};
 addEventListener('pointerup',end);addEventListener('pointercancel',end);
 document.head.insertAdjacentHTML('beforeend','<style>#syncChip{top:calc(8px + env(safe-area-inset-top));bottom:auto!important;pointer-events:auto!important;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;max-width:calc(100vw - 12px);width:max-content;padding:10px 16px!important}</style>')})();
+// connection test that says which step fails
+connTest=async function(){const out=document.getElementById('connOut');if(!out)return;const lines=[],show=t=>{const o=document.getElementById('connOut');if(o)o.innerHTML=lines.concat(t||[]).join('<br>')};
+const T=p=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('no answer in 10 s')),10000))]);
+const run=async(n,f)=>{show(n+': testing…');try{await T(Promise.resolve().then(f));lines.push(n+': OK')}catch(e){lines.push(n+': FAILED ('+esc(e.code||e.message||'error')+')')}show()};
+await run('Website',()=>fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status)}));
+await run('Database server',()=>fetch(FB.databaseURL+'/.json?shallow=true',{mode:'no-cors',cache:'no-store'}));
+await run('Sign-in code loaded',()=>{if(!window.firebase||!au||!db)throw new Error('not started')});
+const live=!!(U&&typeof U.getIdToken==='function');
+await run('Signed in',()=>{if(!live)throw new Error('sign-in has not finished, you see the saved copy');return U.getIdToken(true)});
+if(live&&db)await run('Saving to database',()=>db.ref('users/'+U.uid+'/connTest').set(Date.now()));
+lines.push('Changes waiting to save: '+Object.keys(OB).length);show()};
