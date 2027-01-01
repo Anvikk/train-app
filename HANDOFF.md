@@ -163,10 +163,10 @@ Open in Safari → Share → Add to Home Screen. App runs full-screen standalone
 Rule for new features: own tab if it is a daily activity; Home widget is optional (show/hide, reorder); settings collapsed; mobile first; Back returns to the screen you came from.
 - [x] Rest timer keeps counting after leaving the app
 - [x] Monthly summary: no arrow, Back returns to it; Progress tabs on two lines
-- [ ] Calendar month review: circled workout days, rest days (Hevy style)
-- [ ] Food: own tab, small Take photo button, optional and movable Home widget
-- [ ] Home widget settings: collapse gear and Import from phone
-- [ ] History exercises: A-Z, filters by body part and equipment
-- [ ] Body: history above charts
+- [x] Calendar month review: circled workout days, rest days (Hevy style)
+- [x] Food: own tab, small Take photo button, optional and movable Home widget
+- [x] Home widget settings: collapse gear and Import from phone
+- [x] History exercises: A-Z, filters by body part and equipment
+- [x] Body: history above charts
 - [ ] Settings: Check connection button like live/final-best
 - [ ] claude-batch2 not loading on phone (test with/without VPN)
