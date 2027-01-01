@@ -12,7 +12,7 @@ export async function onRequestPost({ request, env }) {
     const allow = env.ALLOWED_EMAILS.toLowerCase().split(',').map(x => x.trim());
     if (!u?.email || !u.emailVerified && !u.providerUserInfo?.some(p => p.providerId === 'password') || !allow.includes(u.email.toLowerCase())) return out({ error: 'This account may not use photo estimates.' }, 403);
     if (typeof image !== 'string' || !image.startsWith('data:image/') || image.length > 2e6) return out({ error: 'Photo is missing or too large.' }, 400);
-    const prompt = 'Estimate the food in this photo. Reply with JSON only: {"items":[{"name":"","grams":0,"kcal":0,"protein":0,"carbs":0,"fat":0}]}. Values are for the portion shown. Include cooking fat. If there is no food, return an empty list.' + (note ? ' The eater says: ' + String(note).slice(0, 200) : '');
+    const prompt = 'Estimate the food in this photo. Reply with JSON only: {"items":[{"name":"","grams":0,"kcal":0,"protein":0,"carbs":0,"fat":0}]}. Values are for the portion shown. Include cooking fat. Count countable items and start the name with the count, for example "5 eggs"; grams and values are the total for all of them. If there is no food, return an empty list.' + (note ? ' The eater says: ' + String(note).slice(0, 200) : '');
     const r = await fetch((env.AI_BASE_URL || 'https://dashscope.aliyuncs.com/compatible-mode/v1') + '/chat/completions', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.AI_API_KEY },
       body: JSON.stringify({ model: env.AI_MODEL || 'qwen-vl-max', max_tokens: 1000, messages: [{ role: 'user', content: [{ type: 'image_url', image_url: { url: image } }, { type: 'text', text: prompt }] }] }) });
