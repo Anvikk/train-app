@@ -24,3 +24,13 @@ document.head.insertAdjacentHTML('beforeend','<style>.tabbar button{min-width:0!
 const wHome=vHome;vHome=function(a){wHome(a);const N={recovery:'Daily check-in',food:'Nutrition',liquid:'Daily intake',summary:'Recent trends',insights:'Progress',recent:'Recent workouts',notes:'Notes',plans:'Plans'};a.querySelectorAll('.widget-editing').forEach(w=>{const id=w.dataset.widgetId,h=w.querySelector('h1,h2,h3,b');w.insertAdjacentHTML('afterbegin','<b class=wname>'+esc(N[id]||(h&&h.textContent)||id)+'</b>')})};
 document.head.insertAdjacentHTML('beforeend','<style>.widget-editing{height:62px!important;min-height:0!important;overflow:hidden;margin-bottom:8px!important;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}.widget-editing>:not(.wname):not(.widget-drag-handle):not(.widget-close){display:none!important}.wname{display:block;padding:12px 16px;white-space:nowrap}</style>');
 if(typeof U!=='undefined'&&U)R();
+// sync message: starts at the top, can be dragged, remembers its place
+(()=>{const KEY='cm_chip';let drag=null;
+const clamp=(v,max)=>Math.max(6,Math.min(v,max));
+function place(c,x,y){const set=(k,v)=>c.style.setProperty(k,v,'important');set('left',clamp(x,innerWidth-c.offsetWidth-6)+'px');set('top',clamp(y,innerHeight-c.offsetHeight-6)+'px');set('bottom','auto');set('transform','none')}
+new MutationObserver(()=>{const c=document.getElementById('syncChip');if(!c||c.dataset.placed)return;c.dataset.placed=1;try{const p=JSON.parse(localStorage.getItem(KEY));if(p)place(c,p[0],p[1])}catch(e){}}).observe(document.body,{childList:true});
+addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('#syncChip');if(!c)return;const r=c.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top};c.setPointerCapture(e.pointerId);e.preventDefault()});
+addEventListener('pointermove',e=>{const c=document.getElementById('syncChip');if(drag&&c)place(c,e.clientX-drag.dx,e.clientY-drag.dy)});
+const end=()=>{const c=document.getElementById('syncChip');if(drag&&c){const r=c.getBoundingClientRect();try{localStorage.setItem(KEY,JSON.stringify([r.left,r.top]))}catch(e){}}drag=null};
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
+document.head.insertAdjacentHTML('beforeend','<style>#syncChip{top:calc(8px + env(safe-area-inset-top));bottom:auto!important;pointer-events:auto!important;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;max-width:calc(100vw - 12px);width:max-content;padding:10px 16px!important}</style>')})();
